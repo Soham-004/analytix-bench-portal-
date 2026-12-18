@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard &amp; Management Platform — Skeuomorphic Desktop UI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #ECF1F7;
+      --surface: #F2F6FB;
+      --surface-inset: #E5EBF3;
+      --text-primary: #1E293B;
+      --text-secondary: #5B6B82;
+      --text-muted: #8494AA;
+      --shadow-light: rgba(255, 255, 255, 0.92);
+      --shadow-dark: rgba(163, 177, 198, 0.52);
+      --accent-gradient: linear-gradient(135deg, #FF9E44 0%, #FF5E62 52%, #D946EF 100%);
+      --accent-warm: linear-gradient(135deg, #FFB347 0%, #FF6B6B 100%);
+      --emerald-grad: linear-gradient(90deg, #34D399 0%, #059669 100%);
+      --amber-grad: linear-gradient(90deg, #FBBF24 0%, #D97706 100%);
+      --red-grad: linear-gradient(90deg, #F87171 0%, #DC2626 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #F6F9FD 0%, #E8EEF6 60%, #DFE7F2 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skeuomorphic / Soft-UI Tactile Surfaces */
+    .skeuo-shell {
+      background: var(--surface);
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        18px 18px 40px rgba(163, 177, 198, 0.48),
+        -14px -14px 34px rgba(255, 255, 255, 0.95);
+    }
+
+    .skeuo-card {
+      background: linear-gradient(145deg, #F6F9FD, #ECF1F8);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        9px 9px 20px var(--shadow-dark),
+        -9px -9px 20px var(--shadow-light);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skeuo-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        12px 12px 24px rgba(163, 177, 198, 0.56),
+        -10px -10px 22px rgba(255, 255, 255, 0.98);
+    }
+
+    .skeuo-inset {
+      background: var(--surface-inset);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 5px 5px 10px rgba(163, 177, 198, 0.45),
+        inset -5px -5px 10px rgba(255, 255, 255, 0.88);
+    }
+
+    .skeuo-btn {
+      background: linear-gradient(145deg, #F7FAFE, #E9EFF7);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      box-shadow:
+        5px 5px 12px rgba(163, 177, 198, 0.46),
+        -5px -5px 12px rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-weight: 600;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .skeuo-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        7px 7px 14px rgba(163, 177, 198, 0.52),
+        -6px -6px 14px rgba(255, 255, 255, 0.98);
+    }
+
+    .skeuo-btn:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 4px 4px 8px rgba(163, 177, 198, 0.46),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.88);
+    }
+
+    .skeuo-btn-primary {
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px;
+      box-shadow:
+        5px 6px 16px rgba(255, 94, 98, 0.34),
+        -4px -4px 12px rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .skeuo-btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        7px 9px 20px rgba(255, 94, 98, 0.42),
+        -4px -4px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .skeuo-btn-primary:active {
+      transform: translateY(0);
+      filter: brightness(0.97);
+    }
+
+    .skeuo-tab-active {
+      background: linear-gradient(145deg, #FFFFFF, #EFF4FA);
+      color: #1E293B;
+      box-shadow:
+        6px 6px 14px rgba(163, 177, 198, 0.48),
+        -5px -5px 12px rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .skeuo-tab-inactive {
+      background: transparent;
+      color: #64748B;
+      border: 1px solid transparent;
+    }
+
+    .skeuo-tab-inactive:hover {
+      color: #1E293B;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .skeuo-pill {
+      background: linear-gradient(145deg, #F7FAFE, #E8EEF6);
+      box-shadow:
+        3px 3px 7px rgba(163, 177, 198, 0.42),
+        -3px -3px 7px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .skeuo-pill-active {
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      box-shadow:
+        4px 4px 10px rgba(255, 94, 98, 0.32),
+        -3px -3px 8px rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Tactile Progress Track */
+    .skeuo-progress-track {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: #E2E8F1;
+      box-shadow:
+        inset 3px 3px 6px rgba(163, 177, 198, 0.55),
+        inset -3px -3px 6px rgba(255, 255, 255, 0.88);
+      overflow: visible;
+    }
+
+    .skeuo-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.32);
+    }
+
+    .threshold-marker {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Dial Ring Inspired by Reference Image */
+    .skeuo-dial-well {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #E8EEF6, #F7FAFE);
+      box-shadow:
+        6px 6px 14px rgba(163, 177, 198, 0.48),
+        -6px -6px 14px rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .skeuo-dial-inner {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #F7FAFE, #E8EEF6);
+      box-shadow:
+        inset 3px 3px 7px rgba(163, 177, 198, 0.42),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pulse */
+    @keyframes greenPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    }
+    .pulse-green {
+      animation: greenPulse 2s infinite;
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-once {
+      animation: spinOnce 0.65s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E7EDF5;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4D0E0;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A7B7CC;
+    }
+
+    /* Markdown Preview Styling */
+    .md-preview h1, .md-preview h2, .md-preview h3 {
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+    .md-preview h2 { font-size: 1.05rem; }
+    .md-preview h3 { font-size: 0.95rem; }
+    .md-preview p { margin-bottom: 0.5rem; color: #334155; font-size: 0.875rem; line-height: 1.55; }
+    .md-preview ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; font-size: 0.875rem; color: #334155; }
+    .md-preview pre {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      margin: 0.5rem 0;
+    }
+    .md-preview code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .md-preview table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0;
+      font-size: 0.8rem;
+    }
+    .md-preview th, .md-preview td {
+      border: 1px solid #CBD5E1;
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+    }
+    .md-preview th {
+      background: #E2E8F0;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6 lg:p-8">
+
+  <!-- Main Desktop Application Shell -->
+  <div class="max-w-[1440px] mx-auto skeuo-shell p-4 md:p-6 lg:p-8">
+
+    <!-- Top Application Bar -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-white/70">
+      <!-- Brand & Greeting -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-extrabold text-lg shadow-lg" style="background: var(--accent-gradient);">
+          AD
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-800">Admin Control Studio</h1>
+            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full skeuo-pill text-slate-600">DESKTOP v2.4</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">Institutional LMS Infrastructure, Curriculum &amp; Academic Operations</p>
+        </div>
+      </div>
+
+      <!-- Primary 4-Tab Navigation (Exact Order Required) -->
+      <nav aria-label="Primary Admin Tabs" class="skeuo-inset p-1.5 flex items-center gap-1 whitespace-nowrap overflow-x-auto">
+        <button id="tab-btn-quota" onclick="switchTab('quota')" class="tab-nav-btn skeuo-tab-active px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all">
+          <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i>
+          <span>1. Quota Monitor</span>
+        </button>
+        <button id="tab-btn-courses" onclick="switchTab('courses')" class="tab-nav-btn skeuo-tab-inactive px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all">
+          <i data-lucide="book-open" class="w-4 h-4 text-rose-500"></i>
+          <span>2. Courses</span>
+        </button>
+        <button id="tab-btn-users" onclick="switchTab('users')" class="tab-nav-btn skeuo-tab-inactive px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all">
+          <i data-lucide="users" class="w-4 h-4 text-amber-600"></i>
+          <span>3. Active Users</span>
+        </button>
+        <button id="tab-btn-reports" onclick="switchTab('reports')" class="tab-nav-btn skeuo-tab-inactive px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-fuchsia-600"></i>
+          <span>4. Reports</span>
+        </button>
+      </nav>
+
+      <!-- Admin Profile Pill -->
+      <div class="hidden xl:flex items-center gap-3 skeuo-card px-3.5 py-2 !rounded-2xl">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shadow" style="background: linear-gradient(135deg, #334155, #0F172A);">
+          AK
+        </div>
+        <div class="leading-tight">
+          <div class="text-xs font-bold text-slate-800">Arjun Kulkarni</div>
+          <div class="text-[11px] text-slate-500">Platform Administrator</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: QUOTA MONITOR                                                -->
+    <!-- =================================================================== -->
+    <section id="tab-quota" class="tab-panel pt-6 space-y-6">
+      <!-- Top Header & Refresh Action -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Infrastructure Quota Monitor &amp; Circuit Breakers</h2>
+          <p class="text-sm text-slate-500 mt-1">Real-time tracking of Supabase PostgreSQL Database, Private Storage, and Outbound Egress against allocated zero-cost quotas</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="skeuo-pill px-4 py-2 rounded-full flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 pulse-green"></span>
+            <span class="text-xs font-bold text-emerald-700 tracking-wide">All Circuit Breakers Active</span>
+          </div>
+          <button id="refresh-quota-btn" onclick="refreshQuotaTelemetry()" class="skeuo-btn px-4 py-2.5 text-sm flex items-center gap-2 text-slate-700">
+            <i id="refresh-quota-icon" data-lucide="refresh-cw" class="w-4 h-4 text-rose-500"></i>
+            <span>Refresh Quota Telemetry</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Dynamic Resource Cards -->
+      <div id="quota-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Visual Threshold Color Legend & Lower Informational Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Threshold Legend -->
+        <div class="lg:col-span-5 skeuo-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Visual Threshold Color Legend</h3>
+              <span id="quota-last-sync" class="text-[11px] font-medium text-slate-400">Synced just now</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="skeuo-inset px-3.5 py-2.5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-sm"></span>
+                  <span class="text-xs font-semibold text-slate-700">&lt; 70% Utilization</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Normal / Healthy</span>
+              </div>
+              <div class="skeuo-inset px-3.5 py-2.5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-amber-500 shadow-sm"></span>
+                  <span class="text-xs font-semibold text-slate-700">70% – 84% Utilization</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Warning State</span>
+              </div>
+              <div class="skeuo-inset px-3.5 py-2.5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-red-500 shadow-sm"></span>
+                  <span class="text-xs font-semibold text-slate-700">&ge; 85% Utilization</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">Critical Lock Warning</span>
+              </div>
+            </div>
+          </div>
+          <!-- Interactive Threshold Simulator -->
+          <div class="mt-4 pt-3 border-t border-white/70 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500">Preview Circuit State:</span>
+            <div class="flex gap-1.5">
+              <button onclick="setQuotaPreset('normal')" class="skeuo-btn px-2.5 py-1 text-[11px]">Normal</button>
+              <button onclick="setQuotaPreset('warning')" class="skeuo-btn px-2.5 py-1 text-[11px] text-amber-700">70% Warn</button>
+              <button onclick="setQuotaPreset('critical')" class="skeuo-btn px-2.5 py-1 text-[11px] text-red-600">85% Lock</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Informational Panel -->
+        <div class="lg:col-span-7 skeuo-card p-6 flex flex-col justify-between">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl skeuo-inset flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Server-Authoritative Integrity &amp; Automated Quota Circuit Breakers</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                All storage uploads, database writes, and outbound asset streams are metered server-side prior to execution. When any resource crosses the <strong>70% Warning Marker</strong>, administrators receive automated telemetry alerts. Crossing the <strong>85% Critical Lock Marker</strong> engages read-only write protection on non-essential uploads to guarantee zero unexpected cloud overages on the free-tier allocation.
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <div class="skeuo-inset p-3 rounded-xl text-center">
+              <div class="text-[11px] font-semibold text-slate-500">Protection Mode</div>
+              <div class="text-xs font-bold text-slate-800 mt-0.5">Hard-Cap Guard</div>
+            </div>
+            <div class="skeuo-inset p-3 rounded-xl text-center">
+              <div class="text-[11px] font-semibold text-slate-500">Billing Tier</div>
+              <div class="text-xs font-bold text-emerald-700 mt-0.5">$0.00 / Free Tier</div>
+            </div>
+            <div class="skeuo-inset p-3 rounded-xl text-center">
+              <div class="text-[11px] font-semibold text-slate-500">Telemetry Cadence</div>
+              <div class="text-xs font-bold text-slate-800 mt-0.5">Every 60 Seconds</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: COURSES — CURRICULUM DIRECTORY & SECTION MANAGEMENT STUDIO   -->
+    <!-- =================================================================== -->
+    <section id="tab-courses" class="tab-panel hidden pt-6 space-y-6">
+      <!-- VIEW A: Master Course Directory -->
+      <div id="courses-directory-view" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Course Curriculum &amp; Learning Materials</h2>
+            <p class="text-sm text-slate-500 mt-1">Create and edit course modules, rich-text lesson notes, and attach private practical datasets</p>
+          </div>
+          <button onclick="openCreateCourseModal()" class="skeuo-btn-primary px-5 py-3 text-sm flex items-center gap-2 self-start md:self-auto">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>+ Create Course</span>
+          </button>
+        </div>
+
+        <!-- Course Listing Grid -->
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- VIEW C: Course Section Management Workspace -->
+      <div id="courses-workspace-view" class="hidden space-y-6">
+        <!-- Top Header & Breadcrumb -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-1.5">
+              <button onclick="closeCourseWorkspace()" class="hover:text-rose-600 transition-colors flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Courses</span>
+              </button>
+              <span>/</span>
+              <span id="ws-breadcrumb-course" class="text-slate-700">Course</span>
+              <span>/</span>
+              <span class="text-rose-600">Section Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 id="ws-course-title" class="text-2xl font-extrabold text-slate-800 tracking-tight">Course Title</h2>
+              <span id="ws-module-counter" class="skeuo-pill px-3 py-1 rounded-full text-xs font-bold text-slate-700">0 Sections</span>
+            </div>
+          </div>
+          <button onclick="openSectionEditor(null)" class="skeuo-btn-primary px-5 py-2.5 text-sm flex items-center gap-2 self-start md:self-auto">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Add Section</span>
+          </button>
+        </div>
+
+        <!-- Split Workspace: Reorderable Section List + Authoring Editor Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Existing Sections Reorderable List -->
+          <div class="lg:col-span-5 skeuo-card p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-white/70">
+              <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Curriculum Chapters</h3>
+              <span class="text-[11px] font-medium text-slate-400">Use arrows to reorder</span>
+            </div>
+            <div id="ws-sections-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Right: Section Authoring & Editor Panel -->
+          <div class="lg:col-span-7 skeuo-card p-6">
+            <div id="section-editor-empty" class="hidden py-16 text-center space-y-3">
+              <div class="w-14 h-14 rounded-2xl skeuo-inset mx-auto flex items-center justify-center">
+                <i data-lucide="file-edit" class="w-6 h-6 text-slate-400"></i>
+              </div>
+              <p class="text-sm font-semibold text-slate-600">Select a section to edit or click <strong>+ Add Section</strong></p>
+            </div>
+
+            <form id="section-editor-form" onsubmit="saveSection(event)" class="space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 id="editor-heading" class="text-base font-extrabold text-slate-800">Edit Section Content</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full skeuo-pill text-slate-600">Markdown &amp; Datasets</span>
+              </div>
+
+              <!-- Section Title Input -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">Section Title</label>
+                <input id="sec-title-input" type="text" required placeholder="e.g., Section 4: SQL Joins and Complex Aggregations"
+                  class="w-full skeuo-inset px-4 py-2.5 text-sm font-medium text-slate-800 focus:outline-none" />
+              </div>
+
+              <!-- Learning Material Rich-Text Editor -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold text-slate-600">Learning Material Rich-Text Editor</label>
+                  <div class="skeuo-inset p-1 rounded-xl flex gap-1">
+                    <button type="button" id="btn-mode-edit" onclick="setEditorMode('edit')" class="px-3 py-1 rounded-lg text-xs font-semibold skeuo-tab-active">Edit Mode</button>
+                    <button type="button" id="btn-mode-preview" onclick="setEditorMode('preview')" class="px-3 py-1 rounded-lg text-xs font-semibold skeuo-tab-inactive">Live Preview Mode</button>
+                  </div>
+                </div>
+                <textarea id="sec-content-input" rows="7"
+                  class="w-full skeuo-inset p-4 text-xs font-mono text-slate-800 focus:outline-none leading-relaxed"
+                  placeholder="Write markdown headings, bullet points, formula tables, or SQL/Python code blocks..."></textarea>
+                <div id="sec-content-preview" class="hidden skeuo-inset p-4 min-h-[175px] max-h-[260px] overflow-y-auto md-preview"></div>
+              </div>
+
+              <!-- External Resource Links Box -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">External Resource Links</label>
+                <div class="flex gap-2 mb-2">
+                  <input id="res-title-input" type="text" placeholder="Resource Title" class="flex-1 skeuo-inset px-3 py-2 text-xs text-slate-800 focus:outline-none" />
+                  <input id="res-url-input" type="url" placeholder="https://..." class="flex-1 skeuo-inset px-3 py-2 text-xs text-slate-800 focus:outline-none" />
+                  <button type="button" onclick="addResourceLink()" class="skeuo-btn px-3.5 py-2 text-xs">Add</button>
+                </div>
+                <div id="sec-resources-list" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Private Storage File Upload Dropzone -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-slate-600">Private Storage File Upload Dropzone</label>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Max 20 MB per file (Zero-Cost Tier Safe)</span>
+                </div>
+                <div id="file-dropzone"
+                  onclick="document.getElementById('sec-file-input').click()"
+                  ondragover="event.preventDefault(); this.classList.add('ring-2','ring-rose-400')"
+                  ondragleave="this.classList.remove('ring-2','ring-rose-400')"
+                  ondrop="handleFileDrop(event)"
+                  class="skeuo-inset p-4 rounded-2xl border-2 border-dashed border-slate-300 text-center cursor-pointer hover:border-rose-400 transition-colors">
+                  <input id="sec-file-input" type="file" multiple accept=".xlsx,.sql,.pbix,.pdf,.py" class="hidden" onchange="handleFileSelect(event)" />
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-rose-500 mx-auto mb-1"></i>
+                  <p class="text-xs font-semibold text-slate-700">Drag &amp; drop practical datasets here, or click to browse</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Supported: .xlsx, .sql, .pbix, .pdf, .py</p>
+                </div>
+                <div id="sec-files-list" class="mt-2.5 space-y-1.5"></div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex items-center justify-end gap-3 pt-2">
+                <button type="button" onclick="cancelSectionEdit()" class="skeuo-btn px-4 py-2.5 text-sm">Cancel</button>
+                <button type="submit" class="skeuo-btn-primary px-5 py-2.5 text-sm flex items-center gap-2">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Save Section</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ACTIVE USERS — USER DIRECTORY & SESSION REGISTRY             -->
+    <!-- =================================================================== -->
+    <section id="tab-users" class="tab-panel hidden pt-6 space-y-6">
+      <!-- Header & Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Active Users &amp; Session Registry</h2>
+          <p class="text-sm text-slate-500 mt-1">Manage candidate profiles, trainers, and monitor real-time login sessions</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="user-search-input" type="text" oninput="onUserFilterChange()" placeholder="Search name, email, or Roll ID..."
+            class="w-full skeuo-inset pl-10 pr-4 py-2.5 text-sm text-slate-800 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Role Filter Capsules -->
+      <div id="role-filter-capsules" class="flex flex-wrap items-center gap-2.5">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Master User Data Table -->
+      <div class="skeuo-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-white/30">
+                <th class="py-3.5 px-5">User Identity</th>
+                <th class="py-3.5 px-4">Email Address</th>
+                <th class="py-3.5 px-4">System Role</th>
+                <th class="py-3.5 px-4">Courses</th>
+                <th class="py-3.5 px-4">Last Active</th>
+                <th class="py-3.5 px-4">Account Status</th>
+                <th class="py-3.5 px-5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body" class="divide-y divide-white/60 text-sm">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Pagination Bar -->
+        <div class="px-5 py-4 border-t border-white/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white/20">
+          <span id="users-pagination-info" class="text-xs font-semibold text-slate-600">Showing 1 to 10 of 11 matching candidates</span>
+          <div class="flex items-center gap-2">
+            <button id="users-prev-btn" onclick="changeUserPage(-1)" class="skeuo-btn px-3.5 py-1.5 text-xs">Previous</button>
+            <button id="users-next-btn" onclick="changeUserPage(1)" class="skeuo-btn px-3.5 py-1.5 text-xs">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: REPORTS — INSTITUTIONAL ACADEMIC & EXAMINATION ARCHIVE       -->
+    <!-- =================================================================== -->
+    <section id="tab-reports" class="tab-panel hidden pt-6 space-y-6">
+      <!-- Header & Global Export Actions -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Institutional Performance &amp; Examination Reports Archive</h2>
+          <p class="text-sm text-slate-500 mt-1">Verified cross-cohort examination results, pass/fail turnouts, and audit ledgers</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="exportMasterCSV()" class="skeuo-btn px-4 py-2.5 text-sm flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+            <span>Export Master CSV</span>
+          </button>
+          <button onclick="printOfficialArchive()" class="skeuo-btn-primary px-4 py-2.5 text-sm flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print Official Archive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Top Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="skeuo-card p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Total Examinations Administered</div>
+            <div class="text-2xl font-extrabold text-slate-800 mt-1">18</div>
+            <div class="text-[11px] font-semibold text-emerald-600 mt-0.5">Conducted Tests</div>
+          </div>
+          <div class="w-12 h-12 rounded-2xl skeuo-inset flex items-center justify-center">
+            <i data-lucide="clipboard-check" class="w-5 h-5 text-rose-500"></i>
+          </div>
+        </div>
+        <div class="skeuo-card p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Total Candidates Evaluated</div>
+            <div class="text-2xl font-extrabold text-slate-800 mt-1">148</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Students Across Cohorts</div>
+          </div>
+          <div class="w-12 h-12 rounded-2xl skeuo-inset flex items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-600"></i>
+          </div>
+        </div>
+        <div class="skeuo-card p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Institutional Pass Rate</div>
+            <div class="text-2xl font-extrabold text-emerald-600 mt-1">88.5%</div>
+            <div class="text-[11px] font-semibold text-emerald-700 mt-0.5">Passed Threshold</div>
+          </div>
+          <div class="w-12 h-12 rounded-2xl skeuo-inset flex items-center justify-center">
+            <i data-lucide="award" class="w-5 h-5 text-emerald-600"></i>
+          </div>
+        </div>
+        <div class="skeuo-card p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Average Examination Score</div>
+            <div class="text-2xl font-extrabold text-slate-800 mt-1">76.4</div>
+            <div class="text-[11px] font-semibold text-fuchsia-600 mt-0.5">out of 100 Marks</div>
+          </div>
+          <div class="w-12 h-12 rounded-2xl skeuo-inset flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-5 h-5 text-fuchsia-600"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Examination Archives Master Table -->
+      <div class="skeuo-card overflow-hidden">
+        <div class="px-5 py-4 border-b border-white/70 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Examination Archives Master Ledger</h3>
+          <span class="text-xs font-medium text-slate-500">Click any row action to inspect cohort transcripts</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-white/30">
+                <th class="py-3.5 px-5">Exam Title</th>
+                <th class="py-3.5 px-4">Course Name</th>
+                <th class="py-3.5 px-4">Examination Date</th>
+                <th class="py-3.5 px-4">Candidates</th>
+                <th class="py-3.5 px-4">Turnout %</th>
+                <th class="py-3.5 px-4">Pass Rate</th>
+                <th class="py-3.5 px-4">Avg Score</th>
+                <th class="py-3.5 px-5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body" class="divide-y divide-white/60 text-sm">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- End Main Shell -->
+
+  <!-- =================================================================== -->
+  <!-- MODALS & SLIDE-OUT DRAWERS                                          -->
+  <!-- =================================================================== -->
+
+  <!-- VIEW B: Create New Course Modal -->
+  <div id="create-course-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="skeuo-card w-full max-w-lg p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-800">Create New Course</h3>
+        <button onclick="closeCreateCourseModal()" class="skeuo-btn w-8 h-8 flex items-center justify-center !rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="submitNewCourse(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Course Name <span class="text-rose-500">*</span></label>
+          <input id="new-course-name" type="text" placeholder="Enter course name" class="w-full skeuo-inset px-4 py-2.5 text-sm text-slate-800 focus:outline-none" />
+          <p id="new-course-error" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Category</label>
+          <select id="new-course-category" class="w-full skeuo-inset px-4 py-2.5 text-sm text-slate-800 focus:outline-none">
+            <option value="Data &amp; Analytics">Data &amp; Analytics</option>
+            <option value="Databases">Databases</option>
+            <option value="Programming">Programming</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Machine Learning">Machine Learning</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Course Overview</label>
+          <textarea id="new-course-overview" rows="3" placeholder="Brief description of syllabus and practical outcomes..." class="w-full skeuo-inset px-4 py-2.5 text-sm text-slate-800 focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeCreateCourseModal()" class="skeuo-btn px-4 py-2 text-sm">Cancel</button>
+          <button type="submit" class="skeuo-btn-primary px-5 py-2 text-sm">Save &amp; Proceed &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename / Delete Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="skeuo-card w-full max-w-md p-6 space-y-4">
+      <h3 id="confirm-modal-title" class="text-lg font-extrabold text-slate-800">Confirm Action</h3>
+      <p id="confirm-modal-desc" class="text-sm text-slate-600"></p>
+      <div id="rename-input-wrap" class="hidden">
+        <input id="rename-course-input" type="text" class="w-full skeuo-inset px-4 py-2.5 text-sm text-slate-800 focus:outline-none" />
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="skeuo-btn px-4 py-2 text-sm">Cancel</button>
+        <button id="confirm-modal-action" class="skeuo-btn-primary px-5 py-2 text-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile Inspection Drawer -->
+  <div id="user-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-sm flex justify-end">
+    <div class="skeuo-shell !rounded-r-none w-full max-w-md h-full overflow-y-auto p-6 space-y-6">
+      <div class="flex items-center justify-between pb-3 border-b border-white/70">
+        <h3 class="text-base font-extrabold text-slate-800">Candidate Profile Inspection</h3>
+        <button onclick="closeUserDrawer()" class="skeuo-btn w-8 h-8 flex items-center justify-center !rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="user-drawer-content" class="space-y-5">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cohort Breakdown & Student Transcript Drawer -->
+  <div id="cohort-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-sm flex justify-end">
+    <div class="skeuo-shell !rounded-r-none w-full max-w-3xl h-full overflow-y-auto p-6 space-y-6">
+      <div class="flex items-center justify-between pb-3 border-b border-white/70">
+        <div>
+          <h3 id="cohort-drawer-title" class="text-lg font-extrabold text-slate-800">Cohort Ledger</h3>
+          <p id="cohort-drawer-sub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeCohortDrawer()" class="skeuo-btn w-8 h-8 flex items-center justify-center !rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="cohort-drawer-body" class="space-y-5">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-6 right-6 z-[60] skeuo-card px-4 py-3 flex items-center gap-2.5 text-xs font-bold text-slate-800">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & MOCK DATA (Grounded in Blueprint)
+    // =========================================================================
+    const state = {
+      activeTab: 'quota',
+      quotas: [
+        {
+          id: 'db',
+          title: 'Supabase PostgreSQL Database',
+          used: 18.5,
+          total: 500,
+          unit: 'MB',
+          metaLabel: 'Breakdown: Table data, indexes, session logs',
+          icon: 'database'
+        },
+        {
+          id: 'storage',
+          title: 'Supabase Private Storage (Practical Files)',
+          used: 385,
+          total: 1024,
+          unit: 'MB',
+          metaLabel: 'Distribution: Course datasets, student lab uploads, sample question paper PDFs',
+          icon: 'hard-drive'
+        },
+        {
+          id: 'egress',
+          title: 'Monthly Outbound Egress Bandwidth',
+          used: 1.25,
+          total: 5,
+          unit: 'GB',
+          metaLabel: 'Resets on 1st of next month',
+          icon: 'globe'
+        }
+      ],
+      courses: [
+        {
+          id: 'c1',
+          title: 'Data Analytics Industry-Ready Masterclass',
+          category: 'Data & Analytics',
+          updated: 'Updated 2 days ago',
+          status: 'Published & Active',
+          overview: 'End-to-end analytics pipeline covering Excel modeling, SQL querying, Power BI dashboards, and business KPI storytelling.',
+          sections: [
+            {
+              id: 's1',
+              title: 'Section 1: Data Analytics Foundations',
+              readTime: '18 mins read',
+              content: '## Data Analytics Lifecycle\n\nUnderstand how raw operational records transform into executive decisions.\n\n- **Descriptive Analytics**: What happened?\n- **Diagnostic Analytics**: Why did it happen?\n- **Predictive Analytics**: What is likely next?\n\n```sql\nSELECT cohort_id, COUNT(*) AS active_learners\nFROM enrollments\nWHERE status = \'active\'\nGROUP BY cohort_id;\n```',
+              resources: [{ title: 'CRISP-DM Reference Guide', url: 'https://example.org/crisp-dm' }],
+              files: [{ name: 'retail_sales_sample.xlsx', size: '4.2 MB' }]
+            },
+            {
+              id: 's2',
+              title: 'Section 2: Advanced Formulas & Lookup Functions',
+              readTime: '24 mins read',
+              content: '## Dynamic Lookups & Array Modeling\n\nMaster `XLOOKUP`, `INDEX/MATCH`, and `SUMIFS` for multi-table reconciliation.\n\n| Function | Use Case | Complexity |\n| :--- | :--- | :--- |\n| XLOOKUP | Two-way exact lookup | Intermediate |\n| SUMIFS | Multi-criteria aggregation | Essential |',
+              resources: [],
+              files: [{ name: 'lookup_lab_workbook.xlsx', size: '6.8 MB' }, { name: 'formula_cheatsheet.pdf', size: '1.1 MB' }]
+            },
+            {
+              id: 's3',
+              title: 'Section 3: SQL Filtering & Aggregate Functions',
+              readTime: '22 mins read',
+              content: '## Filtering & Grouping Records\n\nUse `WHERE` before grouping and `HAVING` after aggregation.\n\n```sql\nSELECT region, SUM(revenue) AS total_rev\nFROM orders\nGROUP BY region\nHAVING SUM(revenue) > 50000;\n```',
+              resources: [{ title: 'PostgreSQL Aggregate Docs', url: 'https://www.postgresql.org/docs/current/functions-aggregate.html' }],
+              files: [{ name: 'orders_schema.sql', size: '2.4 MB' }]
+            }
+          ]
+        },
+        {
+          id: 'c2',
+          title: 'Cyber Security Foundations',
+          category: 'Cyber Security',
+          updated: 'Updated 4 days ago',
+          status: 'Published & Active',
+          overview: 'Network defense, OWASP Top 10 threat modeling, IAM hardening, and incident triage playbooks.',
+          sections: [
+            { id: 'c2s1', title: 'Section 1: Threat Landscapes & CIA Triad', readTime: '15 mins read', content: '## Core Security Principles\n\nConfidentiality, Integrity, and Availability.', resources: [], files: [{ name: 'threat_matrix.pdf', size: '2.1 MB' }] },
+            { id: 'c2s2', title: 'Section 2: Network Packet Inspection', readTime: '26 mins read', content: '## Wireshark Filters\n\nAnalyze TCP handshakes and TLS anomalies.', resources: [], files: [{ name: 'capture_lab.py', size: '0.8 MB' }] }
+          ]
+        },
+        {
+          id: 'c3',
+          title: 'Data Science & Machine Learning',
+          category: 'Machine Learning',
+          updated: 'Updated 5 days ago',
+          status: 'Published & Active',
+          overview: 'Supervised and unsupervised learning, feature engineering, cross-validation, and model deployment.',
+          sections: [
+            { id: 'c3s1', title: 'Section 1: Exploratory Data Analysis in Python', readTime: '20 mins read', content: '## Pandas & NumPy Profiling\n\n```python\nimport pandas as pd\ndf = pd.read_csv("housing.csv")\nprint(df.describe())\n```', resources: [], files: [{ name: 'eda_notebook.py', size: '1.5 MB' }] }
+          ]
+        },
+        {
+          id: 'c4',
+          title: 'Applied Business Analytics',
+          category: 'Data & Analytics',
+          updated: 'Updated 1 week ago',
+          status: 'Published & Active',
+          overview: 'Cohort retention, unit economics, pricing elasticity, and executive boardroom reporting.',
+          sections: [
+            { id: 'c4s1', title: 'Section 1: Cohort Retention & LTV Modeling', readTime: '19 mins read', content: '## SaaS & Retail Cohorts\n\nCalculate 90-day retention curves and payback periods.', resources: [], files: [{ name: 'cohort_model.pbix', size: '9.4 MB' }] }
+          ]
+        }
+      ],
+      selectedCourseId: null,
+      editingSectionId: null,
+      editorMode: 'edit',
+      draftResources: [],
+      draftFiles: [],
+      userSearch: '',
+      userRoleFilter: 'All',
+      userPage: 1,
+      usersPerPage: 10,
+      users: [
+        { id: 'u1', roll: 'DA-2026-001', name: 'Ananya Sen', email: 'ananya.sen@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 4, lastActive: 'Active Now', online: true, status: 'Active', regDate: '12 Aug 2026', cohort: 'COH-DA-09', exams: [{ title: 'SQL & Modeling Midterm', score: '92 / 100', status: 'Cleared' }] },
+        { id: 'u2', roll: 'DA-2026-002', name: 'Rohan Mehta', email: 'rohan.mehta@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 3, lastActive: '15 mins ago', online: false, status: 'Active', regDate: '14 Aug 2026', cohort: 'COH-DA-09', exams: [{ title: 'SQL & Modeling Midterm', score: '84 / 100', status: 'Cleared' }] },
+        { id: 'u3', roll: 'TR-104', name: 'Dr. Kavita Nair', email: 'kavita.nair@academy.edu', role: 'Trainer', roleLabel: 'Instructor / Trainer', courses: 4, lastActive: 'Active Now', online: true, status: 'Active', regDate: '04 Jan 2025', cohort: 'Faculty Lead', exams: [] },
+        { id: 'u4', roll: 'DA-2026-003', name: 'Vikramaditya Rao', email: 'vikram.rao@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 4, lastActive: 'Yesterday at 04:30 PM', online: false, status: 'Active', regDate: '15 Aug 2026', cohort: 'COH-DA-09', exams: [{ title: 'SQL & Modeling Midterm', score: '78 / 100', status: 'Cleared' }] },
+        { id: 'u5', roll: 'ADM-001', name: 'Arjun Kulkarni', email: 'arjun.k@academy.edu', role: 'Admin', roleLabel: 'Platform Administrator', courses: 4, lastActive: 'Active Now', online: true, status: 'Active', regDate: '01 Jan 2025', cohort: 'Core Operations', exams: [] },
+        { id: 'u6', roll: 'DA-2026-004', name: 'Priya Chatterjee', email: 'priya.c@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 2, lastActive: '32 mins ago', online: false, status: 'Active', regDate: '18 Aug 2026', cohort: 'COH-CS-04', exams: [{ title: 'Network Defense Quiz', score: '89 / 100', status: 'Cleared' }] },
+        { id: 'u7', roll: 'REV-012', name: 'Siddharth Verma', email: 'siddharth.v@academy.edu', role: 'Reviewer', roleLabel: 'Integrity Reviewer', courses: 4, lastActive: '1 hr ago', online: false, status: 'Active', regDate: '11 Mar 2025', cohort: 'Proctoring Audit', exams: [] },
+        { id: 'u8', roll: 'DA-2026-005', name: 'Neha Deshmukh', email: 'neha.d@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 4, lastActive: 'Active Now', online: true, status: 'Active', regDate: '19 Aug 2026', cohort: 'COH-ML-02', exams: [{ title: 'Python EDA Practical', score: '95 / 100', status: 'Cleared' }] },
+        { id: 'u9', roll: 'TR-109', name: 'Prof. Sameer Joshi', email: 'sameer.joshi@academy.edu', role: 'Trainer', roleLabel: 'Instructor / Trainer', courses: 2, lastActive: '2 hrs ago', online: false, status: 'Active', regDate: '20 Feb 2025', cohort: 'Cyber Security', exams: [] },
+        { id: 'u10', roll: 'DA-2026-006', name: 'Kabir Malhotra', email: 'kabir.m@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 1, lastActive: '3 days ago', online: false, status: 'Suspended', regDate: '21 Aug 2026', cohort: 'COH-DA-09', exams: [{ title: 'SQL & Modeling Midterm', score: '41 / 100', status: 'Flagged' }] },
+        { id: 'u11', roll: 'DA-2026-007', name: 'Meera Krishnan', email: 'meera.k@academy.edu', role: 'Student', roleLabel: 'Student Learner', courses: 4, lastActive: '10 mins ago', online: false, status: 'Active', regDate: '22 Aug 2026', cohort: 'COH-BA-05', exams: [{ title: 'Cohort LTV Assessment', score: '91 / 100', status: 'Cleared' }] }
+      ],
+      exams: [
+        {
+          id: 'ex1',
+          title: 'SQL & Data Modeling Midterm',
+          course: 'Data Analytics Industry-Ready Masterclass',
+          date: '18 Nov 2026',
+          candidates: 42,
+          turnout: 94.2,
+          passRate: 90.5,
+          avgScore: 81.4,
+          distribution: [2, 4, 10, 16, 10],
+          ledger: [
+            { roll: 'DA-2026-001', name: 'Ananya Sen', marks: 94, total: 100, grade: 'A+', integrity: 'Cleared', audit: 'Auto-Graded' },
+            { roll: 'DA-2026-002', name: 'Rohan Mehta', marks: 86, total: 100, grade: 'A', integrity: 'Cleared', audit: 'Auto-Graded' },
+            { roll: 'DA-2026-003', name: 'Vikramaditya Rao', marks: 78, total: 100, grade: 'B', integrity: 'Cleared', audit: 'Trainer Overridden' },
+            { roll: 'DA-2026-006', name: 'Kabir Malhotra', marks: 41, total: 100, grade: 'F', integrity: 'Cleared', audit: 'Auto-Graded' }
+          ]
+        },
+        {
+          id: 'ex2',
+          title: 'Network Defense & OWASP Practical',
+          course: 'Cyber Security Foundations',
+          date: '14 Nov 2026',
+          candidates: 36,
+          turnout: 91.7,
+          passRate: 86.1,
+          avgScore: 74.8,
+          distribution: [3, 5, 11, 12, 5],
+          ledger: [
+            { roll: 'DA-2026-004', name: 'Priya Chatterjee', marks: 89, total: 100, grade: 'A', integrity: 'Cleared', audit: 'Auto-Graded' },
+            { roll: 'DA-2026-007', name: 'Meera Krishnan', marks: 82, total: 100, grade: 'A', integrity: 'Cleared', audit: 'Trainer Overridden' }
+          ]
+        },
+        {
+          id: 'ex3',
+          title: 'Supervised ML & Validation Exam',
+          course: 'Data Science & Machine Learning',
+          date: '09 Nov 2026',
+          candidates: 38,
+          turnout: 95.0,
+          passRate: 89.4,
+          avgScore: 78.2,
+          distribution: [1, 3, 9, 15, 10],
+          ledger: [
+            { roll: 'DA-2026-005', name: 'Neha Deshmukh', marks: 95, total: 100, grade: 'A+', integrity: 'Cleared', audit: 'Auto-Graded' },
+            { roll: 'DA-2026-001', name: 'Ananya Sen', marks: 88, total: 100, grade: 'A', integrity: 'Cleared', audit: 'Auto-Graded' }
+          ]
+        },
+        {
+          id: 'ex4',
+          title: 'Business KPIs & Cohort Forecasting',
+          course: 'Applied Business Analytics',
+          date: '02 Nov 2026',
+          candidates: 32,
+          turnout: 88.9,
+          passRate: 87.5,
+          avgScore: 71.2,
+          distribution: [2, 4, 12, 9, 5],
+          ledger: [
+            { roll: 'DA-2026-007', name: 'Meera Krishnan', marks: 91, total: 100, grade: 'A+', integrity: 'Cleared', audit: 'Auto-Graded' },
+            { roll: 'DA-2026-002', name: 'Rohan Mehta', marks: 75, total: 100, grade: 'B', integrity: 'Cleared', audit: 'Trainer Overridden' }
+          ]
+        }
+      ],
+      cohortChartInstance: null
+    };
+
+    // =========================================================================
+    // 2. TAB SWITCHING & TOAST
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-nav-btn').forEach(btn => {
+        btn.classList.remove('skeuo-tab-active');
+        btn.classList.add('skeuo-tab-inactive');
+      });
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      activeBtn.classList.remove('skeuo-tab-inactive');
+      activeBtn.classList.add('skeuo-tab-active');
+
+      lucide.createIcons();
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 3. TAB 1: QUOTA MONITOR
+    // =========================================================================
+    function getQuotaStatus(pct) {
+      if (pct >= 85) {
+        return {
+          label: 'CRITICAL LOCK WARNING',
+          badgeClass: 'bg-red-100 text-red-700',
+          barGradient: 'var(--red-grad)',
+          ringColor: '#EF4444'
+        };
+      }
+      if (pct >= 70) {
+        return {
+          label: 'WARNING (Approaching Limit)',
+          badgeClass: 'bg-amber-100 text-amber-800',
+          barGradient: 'var(--amber-grad)',
+          ringColor: '#F59E0B'
+        };
+      }
+      return {
+        label: 'NORMAL (Optimal Health)',
+        badgeClass: 'bg-emerald-100 text-emerald-700',
+        barGradient: 'var(--emerald-grad)',
+        ringColor: '#10B981'
+      };
+    }
+
+    function renderQuotas() {
+      const grid = document.getElementById('quota-cards-grid');
+      grid.innerHTML = state.quotas.map(q => {
+        const pct = Math.min(100, Number(((q.used / q.total) * 100).toFixed(1)));
+        const st = getQuotaStatus(pct);
+        const warnVal = Number((q.total * 0.7).toFixed(2));
+        const critVal = Number((q.total * 0.85).toFixed(2));
+        const conicStyle = `background: conic-gradient(${st.ringColor} ${pct * 3.6}deg, #DCE4EF 0deg);`;
+
+        return `
+          <div class="skeuo-card skeuo-card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl skeuo-inset flex items-center justify-center">
+                    <i data-lucide="${q.icon}" class="w-4 h-4 text-slate-700"></i>
+                  </div>
+                  <h3 class="text-sm font-extrabold text-slate-800 leading-snug">${q.title}</h3>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900 pt-1">
+                  ${q.used} ${q.unit} <span class="text-xs font-semibold text-slate-500">of ${q.total} ${q.unit} (${pct}%)</span>
+                </div>
+              </div>
+
+              <!-- Skeuomorphic Circular Dial Gauge (Reference Image Aesthetic) -->
+              <div class="skeuo-dial-well shrink-0" style="${conicStyle}">
+                <div class="skeuo-dial-inner">
+                  <span class="text-sm font-extrabold text-slate-800">${pct}%</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-400">Used</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horizontal Progress Bar with 70% & 85% Vertical Threshold Markers -->
+            <div class="space-y-2 pt-1">
+              <div class="skeuo-progress-track">
+                <div class="skeuo-progress-fill" style="width: ${pct}%; background: ${st.barGradient};"></div>
+                <div class="threshold-marker bg-amber-500" style="left: 70%;" title="Warning Marker: 70% (${warnVal} ${q.unit})"></div>
+                <div class="threshold-marker bg-red-600" style="left: 85%;" title="Critical Lock Marker: 85% (${critVal} ${q.unit})"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-bold text-slate-400">
+                <span>0%</span>
+                <span class="text-amber-600">70% Warn (${warnVal} ${q.unit})</span>
+                <span class="text-red-600">85% Lock (${critVal} ${q.unit})</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-white/70 flex flex-col gap-2">
+              <p class="text-xs text-slate-500 font-medium">${q.metaLabel}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-500">Status</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${st.badgeClass}">${st.label}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function refreshQuotaTelemetry() {
+      const icon = document.getElementById('refresh-quota-icon');
+      icon.classList.remove('spin-once');
+      void icon.offsetWidth;
+      icon.classList.add('spin-once');
+
+      state.quotas = state.quotas.map(q => {
+        const delta = q.unit === 'GB' ? 0.02 : (q.id === 'db' ? 0.2 : 1.5);
+        const nextVal = Math.min(q.total, Number((q.used + (Math.random() > 0.4 ? delta : -delta)).toFixed(2)));
+        return { ...q, used: Math.max(0.1, nextVal) };
+      });
+      const now = new Date();
+      document.getElementById('quota-last-sync').textContent = 'Synced at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      renderQuotas();
+      showToast('Quota telemetry refreshed from server.');
+    }
+
+    function setQuotaPreset(mode) {
+      if (mode === 'normal') {
+        state.quotas[0].used = 18.5;
+        state.quotas[1].used = 385;
+        state.quotas[2].used = 1.25;
+      } else if (mode === 'warning') {
+        state.quotas[0].used = 360;
+        state.quotas[1].used = 740;
+        state.quotas[2].used = 3.65;
+      } else {
+        state.quotas[0].used = 435;
+        state.quotas[1].used = 890;
+        state.quotas[2].used = 4.45;
+      }
+      renderQuotas();
+      showToast('Previewing ' + mode.toUpperCase() + ' threshold state.');
+    }
+
+    // =========================================================================
+    // 4. TAB 2: COURSES & SECTION MANAGEMENT STUDIO
+    // =========================================================================
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = state.courses.map(c => `
+        <div class="skeuo-card skeuo-card-hover p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="skeuo-pill px-3 py-1 rounded-full text-[11px] font-bold text-indigo-700">${c.category}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">${c.status}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800 leading-snug">${c.title}</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">${c.overview}</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="skeuo-inset px-4 py-2.5 rounded-xl flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-rose-500"></i>
+                ${c.sections.length} Sections
+              </span>
+              <span class="text-slate-400">${c.updated}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="openCourseWorkspace('${c.id}')" class="skeuo-btn-primary flex-1 px-4 py-2.5 text-xs flex items-center justify-center gap-1.5">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                <span>Edit Sections &amp; Materials</span>
+              </button>
+              <button onclick="promptRenameCourse('${c.id}')" class="skeuo-btn px-3.5 py-2.5 text-xs">Rename</button>
+              <button onclick="promptDeleteCourse('${c.id}')" class="skeuo-btn px-3.5 py-2.5 text-xs text-red-600">Delete Course</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openCreateCourseModal() {
+      document.getElementById('new-course-name').value = '';
+      document.getElementById('new-course-overview').value = '';
+      document.getElementById('new-course-error').classList.add('hidden');
+      document.getElementById('create-course-modal').classList.remove('hidden');
+    }
+
+    function closeCreateCourseModal() {
+      document.getElementById('create-course-modal').classList.add('hidden');
+    }
+
+    function submitNewCourse(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('new-course-name').value.trim();
+      const category = document.getElementById('new-course-category').value;
+      const overview = document.getElementById('new-course-overview').value.trim() || 'Structured curriculum with rich markdown notes and private practical datasets.';
+      const errEl = document.getElementById('new-course-error');
+
+      if (!nameInput) {
+        errEl.textContent = 'Course name is mandatory and cannot be empty.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (state.courses.some(c => c.title.toLowerCase() === nameInput.toLowerCase())) {
+        errEl.textContent = 'A course with this name already exists. Please choose a unique title.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newCourse = {
+        id: 'c_' + Date.now(),
+        title: nameInput,
+        category,
+        updated: 'Updated just now',
+        status: 'Published & Active',
+        overview,
+        sections: []
+      };
+      state.courses.unshift(newCourse);
+      closeCreateCourseModal();
+      renderCourses();
+      openCourseWorkspace(newCourse.id);
+      showToast('Course created. Now managing sections.');
+    }
+
+    function promptRenameCourse(courseId) {
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course) return;
+      document.getElementById('confirm-modal-title').textContent = 'Rename Course';
+      document.getElementById('confirm-modal-desc').textContent = 'Enter a new title for "' + course.title + '":';
+      const wrap = document.getElementById('rename-input-wrap');
+      const input = document.getElementById('rename-course-input');
+      wrap.classList.remove('hidden');
+      input.value = course.title;
+
+      const btn = document.getElementById('confirm-modal-action');
+      btn.textContent = 'Save Title';
+      btn.onclick = () => {
+        const val = input.value.trim();
+        if (!val) return;
+        course.title = val;
+        course.updated = 'Updated just now';
+        closeConfirmModal();
+        renderCourses();
+        showToast('Course renamed.');
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function promptDeleteCourse(courseId) {
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course) return;
+      document.getElementById('confirm-modal-title').textContent = 'Delete Course';
+      document.getElementById('confirm-modal-desc').textContent = 'Are you sure you want to permanently delete "' + course.title + '" and all its sections? This cannot be undone.';
+      document.getElementById('rename-input-wrap').classList.add('hidden');
+
+      const btn = document.getElementById('confirm-modal-action');
+      btn.textContent = 'Delete Course';
+      btn.onclick = () => {
+        state.courses = state.courses.filter(c => c.id !== courseId);
+        closeConfirmModal();
+        renderCourses();
+        showToast('Course deleted.');
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // View C: Section Management Workspace
+    function openCourseWorkspace(courseId) {
+      state.selectedCourseId = courseId;
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      document.getElementById('courses-directory-view').classList.add('hidden');
+      document.getElementById('courses-workspace-view').classList.remove('hidden');
+      document.getElementById('ws-breadcrumb-course').textContent = course.title;
+      document.getElementById('ws-course-title').textContent = course.title;
+      renderWorkspaceSections();
+
+      if (course.sections.length > 0) {
+        openSectionEditor(course.sections[0].id);
+      } else {
+        openSectionEditor(null);
+      }
+      lucide.createIcons();
+    }
+
+    function closeCourseWorkspace() {
+      document.getElementById('courses-workspace-view').classList.add('hidden');
+      document.getElementById('courses-directory-view').classList.remove('hidden');
+      renderCourses();
+    }
+
+    function renderWorkspaceSections() {
+      const course = state.courses.find(c => c.id === state.selectedCourseId);
+      if (!course) return;
+      document.getElementById('ws-module-counter').textContent = course.sections.length + ' Sections';
+
+      const listEl = document.getElementById('ws-sections-list');
+      if (course.sections.length === 0) {
+        listEl.innerHTML = `<div class="skeuo-inset p-6 text-center text-xs text-slate-500">No sections yet. Use the editor on the right to add Section 1.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = course.sections.map((sec, idx) => {
+        const isEditing = state.editingSectionId === sec.id;
+        return `
+          <div class="p-4 rounded-2xl transition-all ${isEditing ? 'skeuo-tab-active ring-2 ring-rose-400/50' : 'skeuo-inset'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="text-xs font-extrabold text-slate-800">${sec.title}</div>
+                <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+                  <span>${sec.readTime}</span>
+                  <span>&bull;</span>
+                  <span>${sec.files.length} Practical File${sec.files.length === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="moveSection(${idx}, -1)" title="Move Up" class="skeuo-btn w-7 h-7 flex items-center justify-center !rounded-lg text-slate-600"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
+                <button type="button" onclick="moveSection(${idx}, 1)" title="Move Down" class="skeuo-btn w-7 h-7 flex items-center justify-center !rounded-lg text-slate-600"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+                <button type="button" onclick="openSectionEditor('${sec.id}')" title="Edit Content" class="skeuo-btn w-7 h-7 flex items-center justify-center !rounded-lg text-indigo-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" onclick="deleteSection('${sec.id}')" title="Delete Section" class="skeuo-btn w-7 h-7 flex items-center justify-center !rounded-lg text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function moveSection(index, dir) {
+      const course = state.courses.find(c => c.id === state.selectedCourseId);
+      if (!course) return;
+      const target = index + dir;
+      if (target < 0 || target >= course.sections.length) return;
+      const [item] = course.sections.splice(index, 1);
+      course.sections.splice(target, 0, item);
+      renderWorkspaceSections();
+    }
+
+    function deleteSection(secId) {
+      const course = state.courses.find(c => c.id === state.selectedCourseId);
+      if (!course) return;
+      course.sections = course.sections.filter(s => s.id !== secId);
+      if (state.editingSectionId === secId) {
+        state.editingSectionId = null;
+      }
+      renderWorkspaceSections();
+      showToast('Section removed.');
+    }
+
+    function openSectionEditor(secId) {
+      const course = state.courses.find(c => c.id === state.selectedCourseId);
+      if (!course) return;
+      state.editingSectionId = secId;
+      document.getElementById('section-editor-empty').classList.add('hidden');
+      document.getElementById('section-editor-form').classList.remove('hidden');
+
+      if (secId) {
+        const sec = course.sections.find(s => s.id === secId);
+        document.getElementById('editor-heading').textContent = 'Edit Section Content';
+        document.getElementById('sec-title-input').value = sec.title;
+        document.getElementById('sec-content-input').value = sec.content;
+        state.draftResources = [...sec.resources];
+        state.draftFiles = [...sec.files];
+      } else {
+        document.getElementById('editor-heading').textContent = 'Add New Section';
+        document.getElementById('sec-title-input').value = 'Section ' + (course.sections.length + 1) + ': ';
+        document.getElementById('sec-content-input').value = '## Lesson Objectives\n\n- Key concept 1\n- Key concept 2\n\n```sql\nSELECT * FROM dataset LIMIT 10;\n```';
+        state.draftResources = [];
+        state.draftFiles = [];
+      }
+      setEditorMode('edit');
+      renderDraftResources();
+      renderDraftFiles();
+      renderWorkspaceSections();
+    }
+
+    function cancelSectionEdit() {
+      state.editingSectionId = null;
+      document.getElementById('section-editor-form').classList.add('hidden');
+      document.getElementById('section-editor-empty').classList.remove('hidden');
+      renderWorkspaceSections();
+    }
+
+    function setEditorMode(mode) {
+      state.editorMode = mode;
+      const textarea = document.getElementById('sec-content-input');
+      const preview = document.getElementById('sec-content-preview');
+      const btnEdit = document.getElementById('btn-mode-edit');
+      const btnPrev = document.getElementById('btn-mode-preview');
+
+      if (mode === 'edit') {
+        textarea.classList.remove('hidden');
+        preview.classList.add('hidden');
+        btnEdit.classList.add('skeuo-tab-active');
+        btnEdit.classList.remove('skeuo-tab-inactive');
+        btnPrev.classList.remove('skeuo-tab-active');
+        btnPrev.classList.add('skeuo-tab-inactive');
+      } else {
+        textarea.classList.add('hidden');
+        preview.classList.remove('hidden');
+        preview.innerHTML = renderSimpleMarkdown(textarea.value);
+        btnPrev.classList.add('skeuo-tab-active');
+        btnPrev.classList.remove('skeuo-tab-inactive');
+        btnEdit.classList.remove('skeuo-tab-active');
+        btnEdit.classList.add('skeuo-tab-inactive');
+      }
+    }
+
+    function renderSimpleMarkdown(md) {
+      let html = md
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-200 text-rose-700 text-xs">$1</code>')
+        .replace(/^- (.*$)/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/gims, '<ul>$1</ul>');
+      return html.replace(/\n\n/g, '<br/>');
+    }
+
+    function addResourceLink() {
+      const title = document.getElementById('res-title-input').value.trim();
+      const url = document.getElementById('res-url-input').value.trim();
+      if (!title || !url) return;
+      state.draftResources.push({ title, url });
+      document.getElementById('res-title-input').value = '';
+      document.getElementById('res-url-input').value = '';
+      renderDraftResources();
+    }
+
+    function removeResourceLink(idx) {
+      state.draftResources.splice(idx, 1);
+      renderDraftResources();
+    }
+
+    function renderDraftResources() {
+      const wrap = document.getElementById('sec-resources-list');
+      wrap.innerHTML = state.draftResources.map((r, idx) => `
+        <span class="skeuo-pill px-3 py-1 rounded-full text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="link" class="w-3 h-3 text-indigo-600"></i>
+          <span>${r.title}</span>
+          <button type="button" onclick="removeResourceLink(${idx})" class="text-slate-400 hover:text-red-600 ml-1">&times;</button>
+        </span>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function handleFileSelect(e) {
+      addFilesToDraft(e.target.files);
+    }
+
+    function handleFileDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('ring-2', 'ring-rose-400');
+      addFilesToDraft(e.dataTransfer.files);
+    }
+
+    function addFilesToDraft(fileList) {
+      for (const file of fileList) {
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        if (Number(mb) > 20) {
+          showToast('File exceeds 20 MB zero-cost tier cap.');
+          continue;
+        }
+        state.draftFiles.push({ name: file.name, size: mb + ' MB' });
+      }
+      renderDraftFiles();
+    }
+
+    function removeDraftFile(idx) {
+      state.draftFiles.splice(idx, 1);
+      renderDraftFiles();
+    }
+
+    function renderDraftFiles() {
+      const wrap = document.getElementById('sec-files-list');
+      wrap.innerHTML = state.draftFiles.map((f, idx) => `
+        <div class="skeuo-inset px-3.5 py-2 rounded-xl flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 font-semibold text-slate-700">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+            <span>${f.name}</span>
+            <span class="text-slate-400 font-normal">(${f.size})</span>
+          </div>
+          <button type="button" onclick="removeDraftFile(${idx})" class="text-red-500 hover:text-red-700 p-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function saveSection(e) {
+      e.preventDefault();
+      const course = state.courses.find(c => c.id === state.selectedCourseId);
+      if (!course) return;
+      const title = document.getElementById('sec-title-input').value.trim();
+      const content = document.getElementById('sec-content-input').value;
+      if (!title) return;
+
+      if (state.editingSectionId) {
+        const sec = course.sections.find(s => s.id === state.editingSectionId);
+        sec.title = title;
+        sec.content = content;
+        sec.resources = [...state.draftResources];
+        sec.files = [...state.draftFiles];
+      } else {
+        const newSec = {
+          id: 's_' + Date.now(),
+          title,
+          readTime: '20 mins read',
+          content,
+          resources: [...state.draftResources],
+          files: [...state.draftFiles]
+        };
+        course.sections.push(newSec);
+        state.editingSectionId = newSec.id;
+      }
+      course.updated = 'Updated just now';
+      renderWorkspaceSections();
+      showToast('Section saved to course curriculum.');
+    }
+
+    // =========================================================================
+    // 5. TAB 3: ACTIVE USERS & SESSION REGISTRY
+    // =========================================================================
+    function getRoleBadgeClass(role) {
+      switch (role) {
+        case 'Student': return 'bg-amber-100 text-amber-800';
+        case 'Trainer': return 'bg-orange-100 text-amber-900';
+        case 'Admin': return 'bg-yellow-900/15 text-yellow-900';
+        case 'Reviewer': return 'bg-slate-200 text-slate-700';
+        default: return 'bg-slate-100 text-slate-700';
+      }
+    }
+
+    function renderRoleCapsules() {
+      const counts = {
+        All: state.users.length,
+        Student: state.users.filter(u => u.role === 'Student').length,
+        Trainer: state.users.filter(u => u.role === 'Trainer').length,
+        Admin: state.users.filter(u => u.role === 'Admin').length,
+        Reviewer: state.users.filter(u => u.role === 'Reviewer').length
+      };
+      const items = [
+        { key: 'All', label: `All Users (${counts.All})` },
+        { key: 'Student', label: `Students (${counts.Student})` },
+        { key: 'Trainer', label: `Trainers (${counts.Trainer})` },
+        { key: 'Admin', label: `Admins (${counts.Admin})` },
+        { key: 'Reviewer', label: `Reviewers (${counts.Reviewer})` }
+      ];
+      document.getElementById('role-filter-capsules').innerHTML = items.map(it => `
+        <button onclick="setUserRoleFilter('${it.key}')"
+          class="px-4 py-2 rounded-full text-xs font-bold transition-all ${state.userRoleFilter === it.key ? 'skeuo-pill-active' : 'skeuo-pill text-slate-600 hover:text-slate-900'}">
+          ${it.label}
+        </button>
+      `).join('');
+    }
+
+    function setUserRoleFilter(role) {
+      state.userRoleFilter = role;
+      state.userPage = 1;
+      renderRoleCapsules();
+      renderUsersTable();
+    }
+
+    function onUserFilterChange() {
+      state.userSearch = document.getElementById('user-search-input').value.trim().toLowerCase();
+      state.userPage = 1;
+      renderUsersTable();
+    }
+
+    function changeUserPage(delta) {
+      state.userPage += delta;
+      renderUsersTable();
+    }
+
+    function renderUsersTable() {
+      const filtered = state.users.filter(u => {
+        const matchRole = state.userRoleFilter === 'All' || u.role === state.userRoleFilter;
+        const matchSearch = !state.userSearch ||
+          u.name.toLowerCase().includes(state.userSearch) ||
+          u.email.toLowerCase().includes(state.userSearch) ||
+          u.roll.toLowerCase().includes(state.userSearch);
+        return matchRole && matchSearch;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.usersPerPage));
+      if (state.userPage > totalPages) state.userPage = totalPages;
+      if (state.userPage < 1) state.userPage = 1;
+
+      const startIdx = (state.userPage - 1) * state.usersPerPage;
+      const pageItems = filtered.slice(startIdx, startIdx + state.usersPerPage);
+
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = pageItems.map(u => {
+        const initials = u.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+        return `
+          <tr class="hover:bg-white/40 transition-colors">
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-3">
+                <div class="relative w-10 h-10 rounded-full skeuo-pill flex items-center justify-center font-bold text-xs text-slate-700 shrink-0">
+                  ${initials}
+                  ${u.online ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>' : ''}
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800">${u.name}</div>
+                  <div class="text-[11px] font-semibold text-slate-400">${u.roll}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span>${u.email}</span>
+                <button onclick="copyEmail('${u.email}')" title="Copy Email" class="text-slate-400 hover:text-rose-500">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${getRoleBadgeClass(u.role)}">${u.roleLabel}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="skeuo-pill px-2.5 py-1 rounded-full text-xs font-bold text-slate-700">${u.courses} Courses</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-semibold ${u.online ? 'text-emerald-600' : 'text-slate-500'}">
+              ${u.online ? 'Active Now &#x1F7E2;' : u.lastActive}
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${u.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${u.status}</span>
+            </td>
+            <td class="py-3.5 px-5 text-right">
+              <button onclick="openUserDrawer('${u.id}')" class="skeuo-btn px-3.5 py-1.5 text-xs">Inspect Profile</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const showStart = filtered.length === 0 ? 0 : startIdx + 1;
+      const showEnd = Math.min(startIdx + state.usersPerPage, filtered.length);
+      document.getElementById('users-pagination-info').textContent = `Showing ${showStart} to ${showEnd} of ${filtered.length} matching candidates`;
+      document.getElementById('users-prev-btn').disabled = state.userPage <= 1;
+      document.getElementById('users-next-btn').disabled = state.userPage >= totalPages;
+      lucide.createIcons();
+    }
+
+    function copyEmail(email) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('Copied ' + email);
+    }
+
+    function openUserDrawer(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      const initials = u.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+      const examsHtml = u.exams.length
+        ? u.exams.map(ex => `
+            <div class="skeuo-inset p-3 rounded-xl flex items-center justify-between text-xs">
+              <div>
+                <div class="font-bold text-slate-800">${ex.title}</div>
+                <div class="text-slate-500">Score: ${ex.score}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full font-bold ${ex.status === 'Cleared' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${ex.status}</span>
+            </div>`).join('')
+        : `<p class="text-xs text-slate-500">No examination attempts recorded for this role.</p>`;
+
+      document.getElementById('user-drawer-content').innerHTML = `
+        <div class="skeuo-card p-4 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-extrabold text-lg" style="background: var(--accent-gradient);">${initials}</div>
+          <div>
+            <div class="text-base font-extrabold text-slate-800">${u.name}</div>
+            <div class="text-xs text-slate-500">${u.email}</div>
+            <div class="text-[11px] font-bold text-slate-400 mt-0.5">ID: ${u.roll} &bull; Registered ${u.regDate}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="skeuo-inset p-3.5 rounded-xl">
+            <div class="text-[11px] font-semibold text-slate-500">Assigned Cohort</div>
+            <div class="text-xs font-extrabold text-slate-800 mt-0.5">${u.cohort}</div>
+          </div>
+          <div class="skeuo-inset p-3.5 rounded-xl">
+            <div class="text-[11px] font-semibold text-slate-500">Course Enrollments</div>
+            <div class="text-xs font-extrabold text-slate-800 mt-0.5">${u.courses} Active Courses</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Recent Examination &amp; Proctoring Logs</h4>
+          ${examsHtml}
+        </div>
+
+        <div class="pt-4 border-t border-white/70 flex flex-col gap-2.5">
+          <button onclick="showToast('Password reset link dispatched to ${u.email}')" class="skeuo-btn w-full py-2.5 text-xs flex items-center justify-center gap-2">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span>Reset Password</span>
+          </button>
+          <button onclick="toggleUserStatus('${u.id}')" class="skeuo-btn w-full py-2.5 text-xs flex items-center justify-center gap-2 ${u.status === 'Active' ? 'text-red-600' : 'text-emerald-700'}">
+            <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
+            <span>${u.status === 'Active' ? 'Deactivate Account' : 'Reactivate Account'}</span>
+          </button>
+        </div>
+      `;
+      document.getElementById('user-drawer').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function toggleUserStatus(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      u.status = u.status === 'Active' ? 'Suspended' : 'Active';
+      renderUsersTable();
+      openUserDrawer(userId);
+      showToast('Account status updated to ' + u.status);
+    }
+
+    function closeUserDrawer() {
+      document.getElementById('user-drawer').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. TAB 4: REPORTS & COHORT TRANSCRIPT DRAWER
+    // =========================================================================
+    function renderReportsTable() {
+      const tbody = document.getElementById('reports-table-body');
+      tbody.innerHTML = state.exams.map(ex => `
+        <tr class="hover:bg-white/40 transition-colors">
+          <td class="py-3.5 px-5 font-bold text-slate-800">${ex.title}</td>
+          <td class="py-3.5 px-4 text-xs font-medium text-slate-600">${ex.course}</td>
+          <td class="py-3.5 px-4 text-xs font-semibold text-slate-500">${ex.date}</td>
+          <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${ex.candidates}</td>
+          <td class="py-3.5 px-4 text-xs font-bold text-indigo-700">${ex.turnout}%</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">${ex.passRate}%</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs font-extrabold text-slate-800">${ex.avgScore}%</td>
+          <td class="py-3.5 px-5 text-right">
+            <button onclick="openCohortDrawer('${ex.id}')" class="skeuo-btn px-3.5 py-1.5 text-xs text-rose-600">View Detailed Cohort Ledger &rarr;</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openCohortDrawer(examId) {
+      const ex = state.exams.find(x => x.id === examId);
+      if (!ex) return;
+      document.getElementById('cohort-drawer-title').textContent = ex.title;
+      document.getElementById('cohort-drawer-sub').textContent = `${ex.course} • Conducted ${ex.date}`;
+
+      document.getElementById('cohort-drawer-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="skeuo-card p-4 space-y-2.5">
+            <div class="flex justify-between text-xs font-bold text-slate-700">
+              <span>Cohort Turnout Rate</span>
+              <span class="text-emerald-600">${ex.turnout}%</span>
+            </div>
+            <div class="skeuo-progress-track">
+              <div class="skeuo-progress-fill" style="width: ${ex.turnout}%; background: var(--accent-gradient);"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 pt-1">
+              <span>Pass Rate: <strong>${ex.passRate}%</strong></span>
+              <span>Average: <strong>${ex.avgScore} / 100</strong></span>
+            </div>
+          </div>
+          <div class="skeuo-card p-4">
+            <div class="text-xs font-bold text-slate-700 mb-2">Score Distribution</div>
+            <div class="relative h-28">
+              <canvas id="cohort-dist-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="skeuo-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-white/80 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-white/30">
+                  <th class="py-3 px-4">Roll ID</th>
+                  <th class="py-3 px-3">Student Name</th>
+                  <th class="py-3 px-3">Marks</th>
+                  <th class="py-3 px-3">Grade</th>
+                  <th class="py-3 px-3">Integrity</th>
+                  <th class="py-3 px-3">Audit Trail</th>
+                  <th class="py-3 px-4 text-right">Transcript</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/60">
+                ${ex.ledger.map(st => `
+                  <tr>
+                    <td class="py-3 px-4 font-semibold text-slate-500">${st.roll}</td>
+                    <td class="py-3 px-3 font-bold text-slate-800">${st.name}</td>
+                    <td class="py-3 px-3 font-extrabold text-slate-800">${st.marks} / ${st.total} (${st.marks}%)</td>
+                    <td class="py-3 px-3"><span class="skeuo-pill px-2 py-0.5 rounded-full font-bold ${st.grade === 'F' ? 'text-red-600' : 'text-emerald-700'}">${st.grade}</span></td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">${st.integrity}</span></td>
+                    <td class="py-3 px-3 font-medium text-slate-600">${st.audit}</td>
+                    <td class="py-3 px-4 text-right">
+                      <button onclick="showToast('Exported transcript for ${st.name}')" class="skeuo-btn px-2.5 py-1 text-[11px]">Print</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('cohort-drawer').classList.remove('hidden');
+
+      if (state.cohortChartInstance) {
+        state.cohortChartInstance.destroy();
+      }
+      const ctx = document.getElementById('cohort-dist-chart').getContext('2d');
+      state.cohortChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['<50', '50-64', '65-79', '80-89', '90+'],
+          datasets: [{
+            data: ex.distribution,
+            backgroundColor: ['#F87171', '#FBBF24', '#60A5FA', '#34D399', '#D946EF'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 5, font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.18)' } },
+            x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function closeCohortDrawer() {
+      document.getElementById('cohort-drawer').classList.add('hidden');
+    }
+
+    function exportMasterCSV() {
+      const headers = ['Exam Title', 'Course Name', 'Date', 'Candidates', 'Turnout %', 'Pass Rate %', 'Avg Score %'];
+      const rows = state.exams.map(e => [e.title, e.course, e.date, e.candidates, e.turnout, e.passRate, e.avgScore]);
+      const csv = [headers, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'institutional_exam_archive.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Master CSV exported.');
+    }
+
+    function printOfficialArchive() {
+      window.print();
+    }
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    renderQuotas();
+    renderCourses();
+    renderRoleCapsules();
+    renderUsersTable();
+    renderReportsTable();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnSphere — Student Experience Portal (Claymorphism Desktop UI)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #ebe8fe;
+      --bg-canvas-2: #e1dcfa;
+      --surface: #ffffff;
+      --surface-soft: #f6f4ff;
+      --text-main: #1e1b4b;
+      --text-muted: #64618c;
+      --border-soft: rgba(255, 255, 255, 0.85);
+      --clay-shadow:
+        0 18px 36px -10px rgba(79, 64, 158, 0.16),
+        0 6px 14px -4px rgba(79, 64, 158, 0.08),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(140, 126, 219, 0.14);
+      --clay-shadow-sm:
+        0 10px 22px -6px rgba(79, 64, 158, 0.14),
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(140, 126, 219, 0.12);
+      --clay-hero:
+        linear-gradient(135deg, #5645f5 0%, #6d4aff 52%, #7c3aed 100%);
+      --clay-hero-shadow:
+        0 22px 44px -12px rgba(86, 69, 245, 0.42),
+        inset 0 4px 12px rgba(255, 255, 255, 0.35),
+        inset 0 -8px 16px rgba(42, 24, 145, 0.35);
+      --clay-btn-shadow:
+        0 10px 20px -6px rgba(86, 69, 245, 0.38),
+        inset 0 3px 6px rgba(255, 255, 255, 0.4),
+        inset 0 -4px 8px rgba(42, 24, 145, 0.28);
+    }
+
+    body.dark-mode {
+      --bg-canvas: #0f1328;
+      --bg-canvas-2: #171c3a;
+      --surface: #1d2345;
+      --surface-soft: #242b54;
+      --text-main: #f3f4ff;
+      --text-muted: #a5aad6;
+      --border-soft: rgba(139, 148, 224, 0.18);
+      --clay-shadow:
+        0 20px 40px -10px rgba(4, 6, 18, 0.65),
+        inset 0 3px 8px rgba(255, 255, 255, 0.1),
+        inset 0 -6px 14px rgba(5, 7, 20, 0.55);
+      --clay-shadow-sm:
+        0 10px 22px -6px rgba(4, 6, 18, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.08),
+        inset 0 -4px 10px rgba(5, 7, 20, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 12% 10%, var(--bg-canvas) 0%, var(--bg-canvas-2) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .clay-card {
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.3s ease;
+    }
+
+    .clay-card-hover:hover {
+      transform: translateY(-3px);
+    }
+
+    .clay-subcard {
+      background: var(--surface-soft);
+      border-radius: 22px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .clay-hero {
+      background: var(--clay-hero);
+      border-radius: 30px;
+      box-shadow: var(--clay-hero-shadow);
+      color: #ffffff;
+    }
+
+    .clay-pill {
+      background: var(--surface);
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .clay-btn-primary {
+      background: linear-gradient(135deg, #5b4cf5 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      box-shadow: var(--clay-btn-shadow);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .clay-btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .clay-btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .clay-icon-tile {
+      border-radius: 18px;
+      box-shadow:
+        0 10px 18px -6px rgba(30, 27, 75, 0.22),
+        inset 0 3px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-item {
+      border-radius: 18px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #5b4cf5 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: var(--clay-btn-shadow);
+    }
+
+    .nav-item:not(.active):hover {
+      background: var(--surface-soft);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .clay-input {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      color: var(--text-main);
+      box-shadow:
+        inset 0 3px 8px rgba(79, 64, 158, 0.08),
+        0 2px 4px rgba(255, 255, 255, 0.5);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    body.dark-mode .clay-input {
+      box-shadow:
+        inset 0 3px 8px rgba(4, 6, 18, 0.45),
+        0 1px 2px rgba(255, 255, 255, 0.05);
+    }
+
+    .clay-input:focus {
+      border-color: #6d4aff;
+    }
+
+    .progress-track {
+      background: var(--surface-soft);
+      border-radius: 9999px;
+      box-shadow: inset 0 2px 5px rgba(79, 64, 158, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #5b4cf5 0%, #8b5cf6 100%);
+      border-radius: 9999px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      transition: width 0.35s ease;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(109, 74, 255, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-5">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-indigo-950/40 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleMobileMenu(false)"></div>
+
+    <!-- Desktop Left Claymorphic Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-3 lg:top-5 left-3 lg:left-0 z-40 h-[calc(100vh-1.5rem)] lg:h-[calc(100vh-2.5rem)] w-72 shrink-0 clay-card p-5 flex flex-col justify-between -translate-x-[120%] lg:translate-x-0 transition-transform duration-300">
+      <div class="flex flex-col gap-5 overflow-y-auto pr-1">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 clay-icon-tile bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-lg tracking-tight leading-none">LearnSphere</div>
+              <div class="text-xs font-semibold opacity-65 mt-1">Student Portal</div>
+            </div>
+          </div>
+          <button class="lg:hidden p-2 rounded-xl clay-subcard" onclick="toggleMobileMenu(false)" aria-label="Close navigation">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- 9 Primary Tabs -->
+        <nav aria-label="Student Navigation" class="flex flex-col gap-1.5" id="nav-list">
+          <!-- Rendered by JS -->
+        </nav>
+      </div>
+
+      <!-- Bottom Cohort Capsule -->
+      <div class="clay-subcard p-3.5 mt-4 flex items-center gap-3">
+        <div class="w-9 h-9 clay-icon-tile bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold truncate" id="sidebar-cohort">Cohort Alpha</div>
+          <div class="text-[11px] opacity-70 truncate">Data Analytics Track</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col gap-5 min-w-0">
+      <!-- Top Desktop Header Bar -->
+      <header class="clay-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 relative z-20">
+        <div class="flex items-center gap-3">
+          <button class="lg:hidden p-2.5 clay-subcard" onclick="toggleMobileMenu(true)" aria-label="Open navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider opacity-60" id="header-breadcrumb">Student Experience</div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight" id="header-tab-title">Dashboard (Overview)</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <!-- Live Date & Digital Clock Capsule -->
+          <div class="clay-pill px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-semibold">
+            <i data-lucide="clock" class="w-4 h-4 text-indigo-500"></i>
+            <span id="live-clock">Fri, Nov 27, 2026 • 07:35 PM</span>
+          </div>
+
+          <!-- Theme Quick Toggle -->
+          <button onclick="toggleTheme()" class="clay-pill p-2.5 hover:scale-105 transition-transform" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+            <i data-lucide="moon" id="theme-icon" class="w-4 h-4 text-indigo-500"></i>
+          </button>
+
+          <!-- Profile Dropdown (Closes when clicking outside) -->
+          <div class="relative" id="profile-dropdown-wrapper">
+            <button onclick="toggleProfileDropdown(event)" class="clay-pill pl-2 pr-3.5 py-1.5 flex items-center gap-2.5 hover:scale-[1.02] transition-transform">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 text-white font-bold text-xs flex items-center justify-center shadow-inner" id="header-avatar">AS</div>
+              <div class="hidden sm:block text-left">
+                <div class="text-xs font-bold leading-tight" id="header-student-name">Aarav Sharma</div>
+                <div class="text-[10px] opacity-65 font-semibold" id="header-student-id">STU-2026-0842</div>
+              </div>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+            </button>
+            <div id="profile-dropdown-menu" class="hidden absolute right-0 mt-2.5 w-56 clay-card p-2.5 z-50">
+              <div class="px-3 py-2 border-b border-indigo-200/30 mb-1.5">
+                <div class="text-xs font-bold" id="dropdown-name">Aarav Sharma</div>
+                <div class="text-[11px] opacity-65 truncate" id="dropdown-email">aarav.sharma@learnsphere.edu</div>
+              </div>
+              <button onclick="switchTab('profile'); closeProfileDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-indigo-500/10 flex items-center gap-2">
+                <i data-lucide="user" class="w-3.5 h-3.5 text-indigo-500"></i> Profile & Details
+              </button>
+              <button onclick="switchTab('settings'); closeProfileDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-indigo-500/10 flex items-center gap-2">
+                <i data-lucide="settings" class="w-3.5 h-3.5 text-indigo-500"></i> Account Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Tab Content Container -->
+      <main id="main-content" class="flex-1 flex flex-col gap-5 pb-6"></main>
+    </div>
+  </div>
+
+  <!-- Modal / Drawer Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-indigo-950/45 backdrop-blur-sm"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden clay-card px-5 py-3.5 flex items-center gap-3 text-sm font-semibold shadow-2xl">
+    <div id="toast-icon" class="w-7 h-7 clay-icon-tile bg-emerald-500 text-white flex items-center justify-center">
+      <i data-lucide="check" class="w-4 h-4"></i>
+    </div>
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    // ---------------- STATE & DATA ----------------
+    const TABS = [
+      { id: 'dashboard', label: 'Dashboard (Overview)', icon: 'layout-dashboard' },
+      { id: 'courses', label: 'My Courses', icon: 'book-open' },
+      { id: 'progress', label: 'My Progress', icon: 'list-checks' },
+      { id: 'assignments', label: 'Assignments', icon: 'folder-up' },
+      { id: 'performance', label: 'Performance & Completion', icon: 'award' },
+      { id: 'results', label: 'Results', icon: 'file-check-2' },
+      { id: 'assessments', label: 'Assessments', icon: 'clipboard-list' },
+      { id: 'profile', label: 'Profile', icon: 'user-circle' },
+      { id: 'settings', label: 'Settings', icon: 'settings' }
+    ];
+
+    const state = {
+      activeTab: 'dashboard',
+      darkMode: false,
+      courseSearch: '',
+      courseFilter: 'All',
+      selectedCourseId: null,
+      selectedSectionId: null,
+      assignmentsEmptyPreview: false,
+      student: {
+        name: 'Aarav Sharma',
+        email: 'aarav.sharma@learnsphere.edu',
+        regId: 'STU-2026-0842',
+        cohortId: 'Cohort Alpha - Data Analytics',
+        phone: '+91 98300 41290',
+        linkedin: 'https://linkedin.com/in/aarav-sharma-analytics',
+        track: 'Data Analytics Industry-Ready Track'
+      },
+      courses: [
+        {
+          id: 'excel',
+          subject: 'Excel',
+          title: 'Microsoft Excel Mastery',
+          category: 'Spreadsheet Modeling & BI',
+          color: 'from-emerald-400 to-teal-500',
+          badgeBg: 'bg-emerald-500/15 text-emerald-700',
+          icon: 'table',
+          estHoursLeft: '1.5 hrs remaining',
+          sections: [
+            { id: 'ex-1', title: 'Section 1: Data Cleaning & Text Functions', duration: '18 min read', completed: true, dateCompleted: 'Nov 10, 2026', attachment: 'cleaning_practice.xlsx', snippet: '=TRIM(PROPER(SUBSTITUTE(A2, CHAR(160), " ")))', body: 'Learn how to standardize messy operational exports using TRIM, CLEAN, PROPER, and SUBSTITUTE before building any pivot model.' },
+            { id: 'ex-2', title: 'Section 2: Logical & Conditional Aggregations', duration: '22 min read', completed: true, dateCompleted: 'Nov 12, 2026', attachment: 'sales_sumifs.xlsx', snippet: '=SUMIFS(Revenue, Region, "East", Quarter, "Q4")', body: 'Master multi-criteria SUMIFS, COUNTIFS, and IFS logic for automated monthly KPI summary sheets.' },
+            { id: 'ex-3', title: 'Section 3: Dynamic Arrays & XLOOKUP', duration: '25 min read', completed: true, dateCompleted: 'Nov 15, 2026', attachment: 'xlookup_lab.xlsx', snippet: '=XLOOKUP(D2, SKU_List, Price_List, "Not Found", 0)', body: 'Replace brittle VLOOKUP formulas with XLOOKUP, FILTER, and UNIQUE to build self-updating lookup tables.' },
+            { id: 'ex-4', title: 'Section 4: PivotTables & Calculated Fields', duration: '20 min read', completed: true, dateCompleted: 'Nov 18, 2026', attachment: 'pivot_dashboard.xlsx', snippet: 'PivotTable -> Analyze -> Fields, Items & Sets -> Calculated Field', body: 'Slice multi-thousand-row transaction logs into executive PivotTables with slicers and custom margin ratios.' },
+            { id: 'ex-5', title: 'Section 5: Power Query ETL Automation', duration: '28 min read', completed: true, dateCompleted: 'Nov 22, 2026', attachment: 'power_query_starter.xlsx', snippet: 'let Source = Excel.CurrentWorkbook(){[Name="RawOrders"]}[Content] in Source', body: 'Automate repetitive CSV imports, unpivot cross-tabs, and merge multi-month workbooks in one click.' },
+            { id: 'ex-6', title: 'Section 6: Financial & What-If Modeling', duration: '24 min read', completed: false, dateCompleted: '-', attachment: 'scenario_model.xlsx', snippet: '=PMT(Rate/12, Periods, -Principal)', body: 'Build sensitivity data tables, Goal Seek targets, and scenario managers for executive forecasting.' }
+          ]
+        },
+        {
+          id: 'sql',
+          subject: 'SQL',
+          title: 'SQL & Database Querying',
+          category: 'Data Analytics & Databases',
+          color: 'from-cyan-400 to-blue-500',
+          badgeBg: 'bg-cyan-500/15 text-cyan-700',
+          icon: 'database',
+          estHoursLeft: '2.5 hrs remaining',
+          sections: [
+            { id: 'sq-1', title: 'Section 1: Relational Schemas & SELECT Basics', duration: '15 min read', completed: true, dateCompleted: 'Nov 08, 2026', attachment: 'schema_erd.pdf', snippet: 'SELECT customer_id, city, signup_date FROM customers WHERE is_active = 1;', body: 'Understand primary keys, foreign keys, and clean projection queries across normalized tables.' },
+            { id: 'sq-2', title: 'Section 2: Filtering, Sorting & Pattern Matching', duration: '18 min read', completed: true, dateCompleted: 'Nov 11, 2026', attachment: 'filtering_queries.sql', snippet: 'SELECT * FROM orders WHERE order_date BETWEEN \'2026-01-01\' AND \'2026-03-31\';', body: 'Combine IN, BETWEEN, LIKE, and NULL-safe predicates to isolate target cohorts accurately.' },
+            { id: 'sq-3', title: 'Section 3: Aggregate Functions & GROUP BY', duration: '22 min read', completed: true, dateCompleted: 'Nov 14, 2026', attachment: 'aggregations.sql', snippet: 'SELECT region, COUNT(*) AS orders, SUM(amount) AS revenue FROM orders GROUP BY region HAVING SUM(amount) > 50000;', body: 'Distinguish row-level WHERE filtering from post-aggregation HAVING clauses.' },
+            { id: 'sq-4', title: 'Section 4: INNER, LEFT & Self Joins', duration: '26 min read', completed: true, dateCompleted: 'Nov 17, 2026', attachment: 'joins_dataset.sql', snippet: 'SELECT o.order_id, c.full_name FROM orders o LEFT JOIN customers c ON o.customer_id = c.id;', body: 'Combine orders, customers, and product catalogs without accidental row multiplication.' },
+            { id: 'sq-5', title: 'Section 5: Subqueries & Common Table Expressions', duration: '25 min read', completed: true, dateCompleted: 'Nov 20, 2026', attachment: 'cte_patterns.sql', snippet: 'WITH monthly_rev AS (SELECT DATE_TRUNC(\'month\', order_date) AS m, SUM(amount) AS rev FROM orders GROUP BY 1) SELECT * FROM monthly_rev;', body: 'Structure multi-step analytical queries cleanly using readable WITH clauses.' },
+            { id: 'sq-6', title: 'Section 6: Window Functions (RANK, LAG, LEAD)', duration: '30 min read', completed: false, dateCompleted: '-', attachment: 'window_functions.sql', snippet: 'SELECT dept, emp_name, salary, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk FROM employees;', body: 'Compute running totals, month-over-month deltas, and top-N per group without collapsing rows.' },
+            { id: 'sq-7', title: 'Section 7: Query Performance & Indexing', duration: '20 min read', completed: false, dateCompleted: '-', attachment: 'index_lab.sql', snippet: 'EXPLAIN ANALYZE SELECT * FROM transactions WHERE account_id = 4092;', body: 'Read query execution plans and avoid full table scans on large analytical tables.' },
+            { id: 'sq-8', title: 'Section 8: Capstone Retail Database Case Study', duration: '35 min read', completed: false, dateCompleted: '-', attachment: 'retail_capstone.sql', snippet: 'SELECT category, ROUND(100.0 * returned / total, 2) AS return_rate FROM category_summary;', body: 'Answer end-to-end business questions on churn, cohort retention, and basket size.' }
+          ]
+        },
+        {
+          id: 'powerbi',
+          subject: 'Power BI',
+          title: 'Power BI Data Visualization',
+          category: 'Business Intelligence',
+          color: 'from-amber-400 to-orange-500',
+          badgeBg: 'bg-orange-500/15 text-orange-700',
+          icon: 'bar-chart-3',
+          estHoursLeft: '1.0 hr remaining',
+          sections: [
+            { id: 'pb-1', title: 'Section 1: Data Connectors & Star Schema Modeling', duration: '20 min read', completed: true, dateCompleted: 'Nov 13, 2026', attachment: 'star_schema.pbix', snippet: 'Fact_Sales[ProductKey] -> Dim_Product[ProductKey] (Many-to-One, Single)', body: 'Design clean star schemas with dedicated dimension and fact tables for fast report rendering.' },
+            { id: 'pb-2', title: 'Section 2: Power Query Transformations in BI', duration: '22 min read', completed: true, dateCompleted: 'Nov 16, 2026', attachment: 'bi_etl_prep.xlsx', snippet: 'Table.TransformColumnTypes(Source, {{"OrderDate", type date}})', body: 'Clean data types, split columns, and build reusable calendar dimension tables.' },
+            { id: 'pb-3', title: 'Section 3: Core DAX Measures & CALCULATE', duration: '28 min read', completed: true, dateCompleted: 'Nov 21, 2026', attachment: 'dax_measures.txt', snippet: 'Total Revenue = SUMX(Fact_Sales, Fact_Sales[Qty] * Fact_Sales[UnitPrice])', body: 'Understand row context vs filter context and write dynamic CALCULATE expressions.' },
+            { id: 'pb-4', title: 'Section 4: DAX Time Intelligence (YoY & MTD)', duration: '25 min read', completed: true, dateCompleted: 'Nov 24, 2026', attachment: 'time_intel.pbix', snippet: 'Revenue PY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Dim_Date[Date]))', body: 'Create year-over-year, month-to-date, and rolling 30-day KPI comparisons.' },
+            { id: 'pb-5', title: 'Section 5: Interactive Report Design & Drillthrough', duration: '24 min read', completed: false, dateCompleted: '-', attachment: 'exec_report_template.pbix', snippet: 'Bookmarks + Drillthrough Page -> Region Detail', body: 'Craft clutter-free executive pages with custom tooltips, bookmarks, and mobile layouts.' }
+          ]
+        },
+        {
+          id: 'python',
+          subject: 'Python',
+          title: 'Python for Data Science',
+          category: 'Programming & Analytics',
+          color: 'from-pink-500 to-rose-500',
+          badgeBg: 'bg-pink-500/15 text-pink-700',
+          icon: 'code-2',
+          estHoursLeft: '2.0 hrs remaining',
+          sections: [
+            { id: 'py-1', title: 'Section 1: Python Data Structures & Comprehensions', duration: '18 min read', completed: true, dateCompleted: 'Nov 09, 2026', attachment: 'python_basics.py', snippet: 'clean_prices = [round(p * 1.18, 2) for p in raw_prices if p > 0]', body: 'Use lists, dictionaries, sets, and comprehensions for fast in-memory data prep.' },
+            { id: 'py-2', title: 'Section 2: NumPy Arrays & Vectorized Math', duration: '20 min read', completed: true, dateCompleted: 'Nov 14, 2026', attachment: 'numpy_ops.py', snippet: 'z_scores = (arr - arr.mean()) / arr.std()', body: 'Replace slow Python loops with vectorized NumPy array operations and boolean masking.' },
+            { id: 'py-3', title: 'Section 3: Pandas DataFrames & Missing Values', duration: '26 min read', completed: true, dateCompleted: 'Nov 19, 2026', attachment: 'pandas_cleaning.csv', snippet: 'df["revenue"] = df["revenue"].fillna(df["revenue"].median())', body: 'Load CSV/Excel files, inspect schemas, and handle missing or duplicate records cleanly.' },
+            { id: 'py-4', title: 'Section 4: Pandas GroupBy & Merging', duration: '25 min read', completed: true, dateCompleted: 'Nov 25, 2026', attachment: 'groupby_lab.py', snippet: 'summary = df.groupby("segment", as_index=False).agg(orders=("id", "count"), rev=("amount", "sum"))', body: 'Aggregate multi-level tables and perform SQL-style merges in Pandas.' },
+            { id: 'py-5', title: 'Section 5: Exploratory Visualization with Matplotlib', duration: '22 min read', completed: false, dateCompleted: '-', attachment: 'eda_charts.py', snippet: 'fig, ax = plt.subplots(figsize=(8, 4)); ax.hist(df["order_value"], bins=20)', body: 'Spot distributions, outliers, and correlations during exploratory data analysis.' },
+            { id: 'py-6', title: 'Section 6: Statistical Hypothesis Testing', duration: '24 min read', completed: false, dateCompleted: '-', attachment: 'ab_test_data.csv', snippet: 'from scipy import stats; t_stat, p_val = stats.ttest_ind(group_a, group_b)', body: 'Evaluate A/B experiment lift with p-values and confidence intervals.' },
+            { id: 'py-7', title: 'Section 7: End-to-End Customer Churn Notebook', duration: '30 min read', completed: false, dateCompleted: '-', attachment: 'churn_project.py', snippet: 'churn_rate = df.groupby("plan_tier")["churned"].mean().mul(100).round(2)', body: 'Synthesize cleaning, feature engineering, and summary reporting into one reproducible script.' }
+          ]
+        }
+      ],
+      assignments: [
+        { id: 'asg-1', title: 'Q4 Retail Sales Pivot & XLOOKUP Audit', course: 'Microsoft Excel Mastery', dueDate: 'Nov 24, 2026', status: 'Evaluated', file: 'aarav_q4_retail_audit.xlsx', feedback: 'Clean XLOOKUP structure and dynamic slicers. Well done on handling missing SKUs.', instructions: 'Use the provided Q4 sales workbook to reconcile regional totals using XLOOKUP and build an executive PivotTable summary.' },
+        { id: 'asg-2', title: 'Customer Cohort Retention SQL Queries', course: 'SQL & Database Querying', dueDate: 'Nov 29, 2026', status: 'Submitted', file: 'cohort_retention_queries.sql', feedback: 'Pending trainer evaluation.', instructions: 'Write 5 SQL queries using CTEs and window functions to calculate 30-day and 90-day cohort retention.' },
+        { id: 'asg-3', title: 'Executive Revenue & Margin Power BI Report', course: 'Power BI Data Visualization', dueDate: 'Dec 03, 2026', status: 'Pending Upload', file: '', feedback: '', instructions: 'Build a 2-page interactive Power BI report with YoY revenue DAX measures and a regional drillthrough view (.pbix, max 20 MB).' },
+        { id: 'asg-4', title: 'Pandas Exploratory Churn Analysis Script', course: 'Python for Data Science', dueDate: 'Dec 08, 2026', status: 'Pending Upload', file: '', feedback: '', instructions: 'Submit a clean .py script that loads the telecom dataset, imputes missing tenure values, and outputs segment churn rates.' }
+      ],
+      results: [
+        {
+          id: 'res-1',
+          title: 'Data Analytics Pilot Assessment 2026',
+          date: 'Nov 19, 2026 • 10:00 AM',
+          marks: '54 / 60',
+          pct: '90%',
+          status: 'PASSED',
+          remarks: 'Strong command over relational joins and Excel lookup logic. Review Python vectorization edge cases.',
+          auditTime: 'Evaluated Nov 20, 2026 at 04:15 PM',
+          questions: [
+            { q: 'Which XLOOKUP match_mode argument performs an exact match?', submitted: '0 (Exact match)', correct: '0 (Exact match)', marks: '2 / 2' },
+            { q: 'Which SQL clause filters groups after aggregation?', submitted: 'HAVING', correct: 'HAVING', marks: '2 / 2' },
+            { q: 'In Power BI, which DAX function modifies filter context?', submitted: 'CALCULATE()', correct: 'CALCULATE()', marks: '2 / 2' },
+            { q: 'What does df.dropna(subset=["email"]) do in Pandas?', submitted: 'Drops rows only where email is NaN', correct: 'Drops rows only where email is NaN', marks: '2 / 2' },
+            { q: 'Which window function assigns consecutive ranks without gaps on ties?', submitted: 'RANK()', correct: 'DENSE_RANK()', marks: '0 / 2' }
+          ]
+        },
+        {
+          id: 'res-2',
+          title: 'SQL & Relational Modeling Mid-Term',
+          date: 'Nov 12, 2026 • 02:00 PM',
+          marks: '44 / 50',
+          pct: '88%',
+          status: 'PASSED',
+          remarks: 'Accurate CTE decomposition and clean LEFT JOIN usage across multi-table schemas.',
+          auditTime: 'Evaluated Nov 13, 2026 at 11:40 AM',
+          questions: [
+            { q: 'What does a LEFT JOIN return when there is no match in the right table?', submitted: 'Left row with NULLs for right columns', correct: 'Left row with NULLs for right columns', marks: '5 / 5' },
+            { q: 'Which keyword removes duplicate rows from a SELECT result?', submitted: 'DISTINCT', correct: 'DISTINCT', marks: '5 / 5' },
+            { q: 'How do you count non-null values in column email?', submitted: 'COUNT(email)', correct: 'COUNT(email)', marks: '5 / 5' }
+          ]
+        },
+        {
+          id: 'res-3',
+          title: 'Python Statistical Foundations Quiz',
+          date: 'Nov 05, 2026 • 04:00 PM',
+          marks: '26 / 40',
+          pct: '65%',
+          status: 'NEEDS RETAKE',
+          remarks: 'Good Pandas syntax, but revisit hypothesis testing p-value thresholds and standard error calculations.',
+          auditTime: 'Evaluated Nov 06, 2026 at 09:20 AM',
+          questions: [
+            { q: 'If p-value = 0.02 and alpha = 0.05, what is the decision?', submitted: 'Fail to reject H0', correct: 'Reject H0', marks: '0 / 5' },
+            { q: 'Which NumPy method computes the 50th percentile?', submitted: 'np.median(arr)', correct: 'np.median(arr)', marks: '5 / 5' }
+          ]
+        }
+      ],
+      samplePapers: [
+        {
+          id: 'sp-1',
+          title: 'Data Analytics Comprehensive Sample Paper',
+          subject: 'Comprehensive (All 4 Modules)',
+          badgeColor: 'from-indigo-500 to-violet-600',
+          questions: 30,
+          marks: 60,
+          canPractice: true,
+          previewMcqs: [
+            { q: '1. Which Excel function returns a dynamic array of rows matching multiple criteria?', options: ['VLOOKUP', 'FILTER', 'INDEX', 'CONCAT'], answer: 1 },
+            { q: '2. In SQL, which window function lets you compare the current row to the previous row?', options: ['LEAD()', 'LAG()', 'ROW_NUMBER()', 'NTILE()'], answer: 1 },
+            { q: '3. Which Pandas method combines two DataFrames on a shared key column?', options: ['df.pivot()', 'pd.merge()', 'df.melt()', 'df.describe()'], answer: 1 }
+          ]
+        },
+        { id: 'sp-2', title: 'Microsoft Excel Sample Question Paper', subject: 'Microsoft Excel', badgeColor: 'from-emerald-400 to-teal-500', questions: 25, marks: 50, canPractice: false },
+        { id: 'sp-3', title: 'SQL & Databases Sample Question Paper', subject: 'SQL & Databases', badgeColor: 'from-cyan-400 to-blue-500', questions: 25, marks: 50, canPractice: false },
+        { id: 'sp-4', title: 'Python for Analytics Sample Question Paper', subject: 'Python', badgeColor: 'from-pink-500 to-rose-500', questions: 20, marks: 40, canPractice: false }
+      ],
+      announcements: [
+        { id: 'an-1', title: 'SQL practice dataset updated', detail: 'New 2026 retail transactions table added to Section 6 & 8.', time: '2 hours ago', color: 'from-cyan-400 to-blue-500', icon: 'database' },
+        { id: 'an-2', title: 'Live Q&A session on Saturday', detail: 'Join at 11:00 AM IST for DAX Time Intelligence & Exam prep.', time: 'Yesterday', color: 'from-amber-400 to-orange-500', icon: 'video' },
+        { id: 'an-3', title: 'Final Exam Window Confirmed', detail: 'Comprehensive Assessment opens Dec 05, 10:00 AM (60 mins).', time: '2 days ago', color: 'from-emerald-400 to-teal-500', icon: 'calendar-check' }
+      ]
+    };
+
+    // ---------------- HELPERS ----------------
+    function getCourseStats(course) {
+      const total = course.sections.length;
+      const done = course.sections.filter(s => s.completed).length;
+      const pct = Math.round((done / total) * 100);
+      const lastSection = course.sections.find(s => !s.completed) || course.sections[course.sections.length - 1];
+      return { total, done, pct, lastSection };
+    }
+
+    function getGlobalModuleStats() {
+      let total = 0, done = 0;
+      state.courses.forEach(c => {
+        total += c.sections.length;
+        done += c.sections.filter(s => s.completed).length;
+      });
+      return { total, done };
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const iconWrap = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = message;
+      iconWrap.className = 'w-7 h-7 clay-icon-tile text-white flex items-center justify-center ' + (type === 'success' ? 'bg-emerald-500' : 'bg-indigo-500');
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-[120%]');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-[120%]');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function toggleProfileDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('profile-dropdown-menu').classList.toggle('hidden');
+    }
+
+    function closeProfileDropdown() {
+      document.getElementById('profile-dropdown-menu').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('profile-dropdown-wrapper');
+      if (wrap && !wrap.contains(e.target)) {
+        closeProfileDropdown();
+      }
+    });
+
+    function toggleTheme(forceDark = null) {
+      state.darkMode = forceDark !== null ? forceDark : !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+      }
+      renderMain();
+      lucide.createIcons();
+    }
+
+    function switchTab(tabId, courseId = null) {
+      state.activeTab = tabId;
+      if (courseId) {
+        state.selectedCourseId = courseId;
+        const c = state.courses.find(x => x.id === courseId);
+        if (c) {
+          const next = c.sections.find(s => !s.completed) || c.sections[0];
+          state.selectedSectionId = next.id;
+        }
+      } else if (tabId !== 'courses') {
+        state.selectedCourseId = null;
+      }
+      toggleMobileMenu(false);
+      renderNav();
+      renderMain();
+      lucide.createIcons();
+    }
+
+    function updateClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      el.textContent = `${dateStr} • ${timeStr}`;
+    }
+
+    // ---------------- RENDER NAV ----------------
+    function renderNav() {
+      const nav = document.getElementById('nav-list');
+      nav.innerHTML = TABS.map(t => {
+        const active = t.id === state.activeTab;
+        return `
+          <button onclick="switchTab('${t.id}')" class="nav-item ${active ? 'active' : ''} w-full px-3.5 py-2.5 flex items-center gap-3 text-left text-sm font-bold">
+            <i data-lucide="${t.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-indigo-500'}"></i>
+            <span class="truncate">${t.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeTabObj = TABS.find(t => t.id === state.activeTab);
+      document.getElementById('header-tab-title').textContent = activeTabObj ? activeTabObj.label : 'Dashboard';
+      document.getElementById('header-student-name').textContent = state.student.name;
+      document.getElementById('header-student-id').textContent = state.student.regId;
+      document.getElementById('dropdown-name').textContent = state.student.name;
+      document.getElementById('dropdown-email').textContent = state.student.email;
+      const initials = state.student.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('header-avatar').textContent = initials;
+    }
+
+    // ---------------- RENDER TABS ----------------
+    function renderMain() {
+      const main = document.getElementById('main-content');
+      switch (state.activeTab) {
+        case 'dashboard': main.innerHTML = renderDashboard(); break;
+        case 'courses': main.innerHTML = renderCourses(); break;
+        case 'progress': main.innerHTML = renderProgress(); break;
+        case 'assignments': main.innerHTML = renderAssignments(); break;
+        case 'performance': main.innerHTML = renderPerformance(); break;
+        case 'results': main.innerHTML = renderResults(); break;
+        case 'assessments': main.innerHTML = renderAssessments(); break;
+        case 'profile': main.innerHTML = renderProfile(); break;
+        case 'settings': main.innerHTML = renderSettings(); break;
+      }
+      lucide.createIcons();
+    }
+
+    // TAB 1: DASHBOARD (NO GRAPHS, NO SCORES, NO TELEMETRY)
+    function renderDashboard() {
+      const { total, done } = getGlobalModuleStats();
+      const firstName = state.student.name.split(' ')[0];
+
+      return `
+        <!-- Hero Welcome Banner (Claymorphic Indigo Card) -->
+        <section class="clay-hero p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+          <div class="relative z-10 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold mb-3 backdrop-blur-sm">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              <span>Learning Launchpad</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome back, ${firstName}!</h2>
+            <p class="text-indigo-100 text-sm sm:text-base mt-1.5 font-medium">Continue your self-paced Data Analytics journey</p>
+          </div>
+
+          <!-- 3 Non-Score Informational Milestone Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10 shrink-0">
+            <div class="rounded-2xl bg-white/15 backdrop-blur-md px-4 py-3 border border-white/25">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-indigo-100">Active Courses</div>
+              <div class="text-lg font-extrabold mt-0.5">${state.courses.length} Courses</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-md px-4 py-3 border border-white/25">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-indigo-100">Completed Modules</div>
+              <div class="text-lg font-extrabold mt-0.5">${done} of ${total} Sections</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-md px-4 py-3 border border-white/25">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-indigo-100">Upcoming Exam</div>
+              <div class="text-lg font-extrabold mt-0.5">Dec 05, 10:00 AM</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Section: Continue Learning Quick-Launch Cards -->
+        <section class="flex flex-col gap-3.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold tracking-tight">Continue Learning</h3>
+            <button onclick="switchTab('courses')" class="text-xs font-bold text-indigo-500 hover:underline flex items-center gap-1">
+              View full curriculum <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            ${state.courses.map((c, idx) => {
+              const st = getCourseStats(c);
+              return `
+                <div onclick="switchTab('courses', '${c.id}')" class="clay-card clay-card-hover p-5 flex flex-col justify-between gap-4 cursor-pointer">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="w-12 h-12 clay-icon-tile bg-gradient-to-br ${c.color} flex items-center justify-center text-white">
+                        <i data-lucide="${c.icon}" class="w-6 h-6"></i>
+                      </div>
+                      <span class="clay-subcard px-3 py-1 text-xs font-bold">${st.total} Sections</span>
+                    </div>
+                    <h4 class="font-extrabold text-base leading-snug">${c.title}</h4>
+                    <p class="text-xs opacity-70 mt-2 line-clamp-2 font-medium">Last accessed: ${st.lastSection.title}</p>
+                  </div>
+                  <button onclick="event.stopPropagation(); switchTab('courses', '${c.id}')" class="clay-btn-primary w-full py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    Resume Lesson
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Secondary Section: Announcements & Sample Paper Shortcuts -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Trainer Noticeboard Card -->
+          <div class="lg:col-span-2 clay-card p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 clay-icon-tile bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center">
+                  <i data-lucide="megaphone" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-base font-extrabold">Trainer Noticeboard</h3>
+              </div>
+              <span class="text-xs font-bold opacity-60">Recent Updates</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              ${state.announcements.map(a => `
+                <div class="clay-subcard p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <div class="w-8 h-8 clay-icon-tile bg-gradient-to-br ${a.color} text-white flex items-center justify-center">
+                      <i data-lucide="${a.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold opacity-60">${a.time}</span>
+                  </div>
+                  <div class="font-bold text-sm leading-snug mt-1">${a.title}</div>
+                  <p class="text-xs opacity-75 leading-relaxed">${a.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Sample Papers & Resources Pill Card -->
+          <div class="clay-card p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 clay-icon-tile bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-base font-extrabold">Sample Papers & Resources</h3>
+              </div>
+              <p class="text-xs opacity-75 leading-relaxed">Quick shortcuts to download subject-wise sample question papers and practical lab datasets.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button onclick="switchTab('assessments')" class="clay-pill px-3.5 py-1.5 text-xs font-bold hover:text-indigo-500">4 Sample Papers</button>
+                <button onclick="switchTab('assignments')" class="clay-pill px-3.5 py-1.5 text-xs font-bold hover:text-indigo-500">Practical Datasets</button>
+                <button onclick="switchTab('progress')" class="clay-pill px-3.5 py-1.5 text-xs font-bold hover:text-indigo-500">Module Checklist</button>
+              </div>
+            </div>
+            <button onclick="switchTab('assessments')" class="clay-subcard w-full py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 hover:text-indigo-500">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              Open Assessment Hub
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // TAB 2: MY COURSES (LISTING GRID + INTERACTIVE SECTION PLAYER)
+    function renderCourses() {
+      if (state.selectedCourseId) {
+        const course = state.courses.find(c => c.id === state.selectedCourseId);
+        if (course) return renderCoursePlayer(course);
+      }
+
+      const subjects = ['All', 'Excel', 'SQL', 'Power BI', 'Python'];
+      const filtered = state.courses.filter(c => {
+        const matchFilter = state.courseFilter === 'All' || c.subject === state.courseFilter;
+        const q = state.courseSearch.trim().toLowerCase();
+        const matchSearch = !q || c.title.toLowerCase().includes(q) || c.sections.some(s => s.title.toLowerCase().includes(q));
+        return matchFilter && matchSearch;
+      });
+
+      return `
+        <div class="clay-card p-6 flex flex-col gap-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold">My Courses & Curriculum</h2>
+              <p class="text-xs sm:text-sm opacity-70 mt-1">Self-paced learning material, downloadable datasets, and practical exercises</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
+                <input type="text" value="${state.courseSearch}" oninput="state.courseSearch=this.value; renderMain(); lucide.createIcons();" placeholder="Filter topics or courses..." class="clay-input pl-10 pr-4 py-2 text-xs font-semibold w-56 sm:w-64" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${subjects.map(sub => {
+              const active = state.courseFilter === sub;
+              return `<button onclick="state.courseFilter='${sub}'; renderMain(); lucide.createIcons();" class="${active ? 'clay-btn-primary' : 'clay-pill'} px-4 py-1.5 text-xs font-bold">${sub}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${filtered.map(c => {
+            const st = getCourseStats(c);
+            return `
+              <div class="clay-card clay-card-hover p-6 flex flex-col justify-between gap-5">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="w-13 h-13 p-3 clay-icon-tile bg-gradient-to-br ${c.color} text-white flex items-center justify-center">
+                      <i data-lucide="${c.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <span class="clay-subcard px-3 py-1 text-[11px] font-bold">${c.category}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold mt-4">${c.title}</h3>
+                  <div class="flex items-center gap-4 text-xs font-semibold opacity-70 mt-2">
+                    <span>${st.total} Sections</span>
+                    <span>•</span>
+                    <span>${st.done} / ${st.total} Completed</span>
+                  </div>
+                  <div class="progress-track h-2.5 mt-3">
+                    <div class="progress-fill h-full" style="width: ${st.pct}%"></div>
+                  </div>
+                </div>
+                <button onclick="switchTab('courses', '${c.id}')" class="clay-btn-primary py-3 px-5 text-xs font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                  Open Course & Syllabus
+                </button>
+              </div>
+            `;
+          }).join('')}
+          ${filtered.length === 0 ? `<div class="col-span-full clay-card p-10 text-center text-sm font-semibold opacity-70">No courses match your current search or filter.</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderCoursePlayer(course) {
+      const activeSec = course.sections.find(s => s.id === state.selectedSectionId) || course.sections[0];
+      const st = getCourseStats(course);
+
+      return `
+        <div class="clay-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="state.selectedCourseId=null; renderMain(); lucide.createIcons();" class="clay-subcard px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 hover:text-indigo-500">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> All Courses
+            </button>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">${course.title}</h2>
+              <div class="text-xs opacity-70 font-semibold">${st.done} of ${st.total} Sections Completed (${st.pct}%)</div>
+            </div>
+          </div>
+          <div class="w-40 progress-track h-2.5 hidden sm:block">
+            <div class="progress-fill h-full" style="width: ${st.pct}%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Vertical Syllabus Pane -->
+          <div class="lg:col-span-4 clay-card p-4 flex flex-col gap-2">
+            <div class="px-2 py-1 text-xs font-extrabold uppercase tracking-wider opacity-60">Course Syllabus</div>
+            ${course.sections.map(sec => {
+              const isSelected = sec.id === activeSec.id;
+              return `
+                <button onclick="state.selectedSectionId='${sec.id}'; renderMain(); lucide.createIcons();" class="w-full text-left p-3 rounded-2xl transition-all flex items-start gap-3 ${isSelected ? 'clay-btn-primary' : 'clay-subcard hover:scale-[1.01]'}">
+                  <div class="mt-0.5 shrink-0">
+                    ${sec.completed
+                      ? `<i data-lucide="check-circle-2" class="w-4 h-4 ${isSelected ? 'text-emerald-200' : 'text-emerald-500'}"></i>`
+                      : `<i data-lucide="circle" class="w-4 h-4 ${isSelected ? 'text-white/70' : 'opacity-40'}"></i>`
+                    }
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold leading-snug">${sec.title}</div>
+                    <div class="text-[11px] mt-1 ${isSelected ? 'text-indigo-100' : 'opacity-60'}">${sec.duration}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Main Center Reading Area -->
+          <div class="lg:col-span-8 clay-card p-6 sm:p-7 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/30 pb-4">
+              <div>
+                <span class="clay-subcard px-3 py-1 text-[11px] font-bold">${activeSec.duration}</span>
+                <h3 class="text-xl font-extrabold mt-2.5">${activeSec.title}</h3>
+              </div>
+              ${activeSec.completed ? `<span class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i> Completed</span>` : ''}
+            </div>
+
+            <div class="space-y-4 text-sm leading-relaxed">
+              <p class="opacity-85 font-medium">${activeSec.body}</p>
+              <div class="clay-subcard p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider opacity-60 mb-2">Formula / Code Reference</div>
+                <pre class="text-xs font-mono overflow-x-auto text-indigo-600 dark:text-indigo-300 font-semibold">${activeSec.snippet}</pre>
+              </div>
+            </div>
+
+            <!-- Downloadable Practical Attachments -->
+            <div class="clay-subcard p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 clay-icon-tile bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center">
+                  <i data-lucide="paperclip" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold">Practical Dataset & Lab File</div>
+                  <div class="text-[11px] opacity-65">${activeSec.attachment}</div>
+                </div>
+              </div>
+              <button onclick="showToast('Downloaded ${activeSec.attachment}')" class="clay-pill px-4 py-2 text-xs font-bold hover:text-indigo-500 flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download File
+              </button>
+            </div>
+
+            <!-- Bottom Completion Bar -->
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs opacity-65 font-semibold">Self-paced progress updates automatically</div>
+              <button onclick="toggleSectionComplete('${course.id}', '${activeSec.id}')" class="clay-btn-primary px-6 py-3 text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i data-lucide="check-square" class="w-4 h-4"></i>
+                ${activeSec.completed ? '✓ Section Completed (Undo)' : '✓ Mark Section as Complete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSectionComplete(courseId, sectionId) {
+      const course = state.courses.find(c => c.id === courseId);
+      const sec = course?.sections.find(s => s.id === sectionId);
+      if (!sec) return;
+      sec.completed = !sec.completed;
+      sec.dateCompleted = sec.completed ? 'Nov 27, 2026' : '-';
+      showToast(sec.completed ? 'Section marked as complete!' : 'Section marked as incomplete', 'info');
+      renderMain();
+      lucide.createIcons();
+    }
+
+    // TAB 3: MY PROGRESS
+    function renderProgress() {
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Learning Velocity & Curriculum Progress</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Module-by-module completion bars and chapter checklist</p>
+        </div>
+
+        <!-- 4 Module Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          ${state.courses.map(c => {
+            const st = getCourseStats(c);
+            return `
+              <div class="clay-card p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 clay-icon-tile bg-gradient-to-br ${c.color} text-white flex items-center justify-center">
+                    <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-sm font-extrabold text-indigo-500">${st.pct}%</span>
+                </div>
+                <div class="font-extrabold text-sm">${c.title}</div>
+                <div class="text-xs font-semibold opacity-70">${st.done} of ${st.total} Sections Read</div>
+                <div class="progress-track h-2.5">
+                  <div class="progress-fill h-full" style="width: ${st.pct}%"></div>
+                </div>
+                <div class="text-[11px] font-semibold opacity-60">${c.estHoursLeft}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Checklist Table -->
+        <div class="clay-card p-6 overflow-hidden">
+          <h3 class="text-base font-extrabold mb-4">Complete Curriculum Checklist</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-indigo-200/30 text-[11px] uppercase tracking-wider opacity-65">
+                  <th class="py-3 px-3">Course Name</th>
+                  <th class="py-3 px-3">Section Name</th>
+                  <th class="py-3 px-3">Completion Status</th>
+                  <th class="py-3 px-3">Date Completed</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-indigo-200/20">
+                ${state.courses.flatMap(c => c.sections.map((s, idx) => {
+                  const status = s.completed ? 'Completed' : (idx === c.sections.findIndex(x => !x.completed) ? 'In Progress' : 'Not Started');
+                  const pill = s.completed
+                    ? 'bg-emerald-500/15 text-emerald-600'
+                    : (status === 'In Progress' ? 'bg-amber-500/15 text-amber-600' : 'bg-slate-500/15 opacity-70');
+                  return `
+                    <tr class="hover:bg-indigo-500/5">
+                      <td class="py-3 px-3 font-bold">${c.subject}</td>
+                      <td class="py-3 px-3 font-medium">${s.title}</td>
+                      <td class="py-3 px-3"><span class="px-3 py-1 rounded-full text-[11px] font-bold ${pill}">${status}</span></td>
+                      <td class="py-3 px-3 opacity-75 font-semibold">${s.dateCompleted}</td>
+                    </tr>
+                  `;
+                })).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 4: ASSIGNMENTS
+    function renderAssignments() {
+      return `
+        <div class="clay-card p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold">Practical Lab Assignments</h2>
+            <p class="text-xs sm:text-sm opacity-70 mt-1">Submit your practical work and view trainer feedback</p>
+          </div>
+          <button onclick="state.assignmentsEmptyPreview = !state.assignmentsEmptyPreview; renderMain(); lucide.createIcons();" class="clay-pill px-4 py-2 text-xs font-bold hover:text-indigo-500">
+            ${state.assignmentsEmptyPreview ? 'Show Active Assignments' : 'Preview Empty State'}
+          </button>
+        </div>
+
+        ${state.assignmentsEmptyPreview ? `
+          <div class="clay-card p-12 flex flex-col items-center text-center gap-4">
+            <div class="w-16 h-16 clay-icon-tile bg-gradient-to-br from-indigo-400 to-violet-500 text-white flex items-center justify-center">
+              <i data-lucide="inbox" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-extrabold">No Assignments Published Yet</h3>
+            <p class="text-sm opacity-75 max-w-md">No assignments have been assigned yet. Your trainer will publish practical assignments as you progress through the course.</p>
+          </div>
+        ` : `
+          <div class="clay-card p-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-indigo-200/30 text-[11px] uppercase tracking-wider opacity-65">
+                  <th class="py-3 px-3">Assignment Title</th>
+                  <th class="py-3 px-3">Related Course</th>
+                  <th class="py-3 px-3">Due Date</th>
+                  <th class="py-3 px-3">Submission Status</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-indigo-200/20">
+                ${state.assignments.map(a => {
+                  const pill = a.status === 'Evaluated'
+                    ? 'bg-emerald-500/15 text-emerald-600'
+                    : a.status === 'Submitted'
+                    ? 'bg-indigo-500/15 text-indigo-600'
+                    : 'bg-amber-500/15 text-amber-600';
+                  return `
+                    <tr class="hover:bg-indigo-500/5">
+                      <td class="py-3.5 px-3 font-bold">${a.title}</td>
+                      <td class="py-3.5 px-3 opacity-80 font-medium">${a.course}</td>
+                      <td class="py-3.5 px-3 font-semibold">${a.dueDate}</td>
+                      <td class="py-3.5 px-3"><span class="px-3 py-1 rounded-full text-[11px] font-bold ${pill}">${a.status}</span></td>
+                      <td class="py-3.5 px-3 text-right">
+                        <button onclick="openAssignmentModal('${a.id}')" class="clay-btn-primary px-3.5 py-1.5 text-xs font-bold">
+                          ${a.status === 'Pending Upload' ? 'Upload Work' : 'View Submission'}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    function openAssignmentModal(id) {
+      const a = state.assignments.find(x => x.id === id);
+      if (!a) return;
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      root.innerHTML = `
+        <div class="clay-card max-w-lg w-full p-6 flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="clay-subcard px-3 py-1 text-[11px] font-bold">${a.course}</span>
+              <h3 class="text-lg font-extrabold mt-2">${a.title}</h3>
+            </div>
+            <button onclick="closeModal()" class="clay-subcard p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs sm:text-sm opacity-80 leading-relaxed">${a.instructions}</p>
+          ${a.feedback ? `<div class="clay-subcard p-3.5 text-xs"><span class="font-bold text-emerald-600">Trainer Feedback:</span> ${a.feedback}</div>` : ''}
+          <label class="clay-subcard p-6 border-2 border-dashed border-indigo-400/50 flex flex-col items-center text-center gap-2 cursor-pointer hover:border-indigo-500">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-indigo-500"></i>
+            <div class="text-xs font-bold" id="upload-filename">${a.file || 'Drag & drop or click to select (.xlsx, .sql, .pbix, .py, .csv • Max 20 MB)'}</div>
+            <input type="file" class="hidden" accept=".xlsx,.sql,.pbix,.py,.csv" onchange="document.getElementById('upload-filename').textContent = this.files[0]?.name || 'File selected'" />
+          </label>
+          <div class="flex justify-end gap-2.5 mt-1">
+            <button onclick="closeModal()" class="clay-pill px-4 py-2 text-xs font-bold">Cancel</button>
+            <button onclick="submitAssignment('${a.id}')" class="clay-btn-primary px-5 py-2 text-xs font-bold">Submit Assignment</button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function submitAssignment(id) {
+      const a = state.assignments.find(x => x.id === id);
+      if (a) {
+        a.status = 'Submitted';
+        a.file = document.getElementById('upload-filename')?.textContent || 'submission_file.xlsx';
+        a.feedback = 'Uploaded and queued for trainer evaluation.';
+      }
+      closeModal();
+      showToast('Assignment submitted successfully!');
+      renderMain();
+      lucide.createIcons();
+    }
+
+    // TAB 5: PERFORMANCE & COMPLETION
+    function renderPerformance() {
+      const { total, done } = getGlobalModuleStats();
+      const allSectionsDone = done === total;
+      const submittedCount = state.assignments.filter(a => a.status !== 'Pending Upload').length;
+
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Academic Standing & Program Completion</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Verified digital credentials and graduation requirements</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Verified Digital Credential Card -->
+          <div class="lg:col-span-7 clay-hero p-7 flex flex-col justify-between gap-6 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-amber-300">Verified Digital Credential</div>
+                <h3 class="text-2xl font-extrabold mt-1">Data Analytics Mastery</h3>
+                <p class="text-xs text-indigo-100 mt-1">Issued to <span class="font-bold text-white">${state.student.name}</span> (${state.student.regId})</p>
+              </div>
+              <div class="w-14 h-14 clay-icon-tile bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${['Microsoft Excel', 'SQL & Databases', 'Power BI', 'Python for Data Science'].map(skill => `
+                <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">${skill}</span>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/20">
+              <div class="text-[11px] font-mono text-indigo-100">Token: VER-2026-DA-8841-9F2A</div>
+              <button onclick="showToast('Downloading Verified Certificate PDF...')" class="clay-pill text-indigo-950 px-4 py-2 text-xs font-extrabold flex items-center gap-2">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Certificate PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Curriculum Completion Requirements -->
+          <div class="lg:col-span-5 clay-card p-6 flex flex-col gap-4">
+            <h3 class="text-base font-extrabold">Graduation Requirements</h3>
+            <div class="flex flex-col gap-3">
+              <div class="clay-subcard p-4 flex items-center gap-3">
+                <i data-lucide="${allSectionsDone ? 'check-circle-2' : 'clock'}" class="w-5 h-5 ${allSectionsDone ? 'text-emerald-500' : 'text-amber-500'} shrink-0"></i>
+                <div class="text-xs font-bold">${done} of ${total} Course Sections Marked Complete</div>
+              </div>
+              <div class="clay-subcard p-4 flex items-center gap-3">
+                <i data-lucide="${submittedCount === state.assignments.length ? 'check-circle-2' : 'clock'}" class="w-5 h-5 ${submittedCount === state.assignments.length ? 'text-emerald-500' : 'text-amber-500'} shrink-0"></i>
+                <div class="text-xs font-bold">${submittedCount} of ${state.assignments.length} Practical Lab Assignments Submitted</div>
+              </div>
+              <div class="clay-subcard p-4 flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                <div class="text-xs font-bold">Pilot Assessment Passed (54 / 60 • 90%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 6: RESULTS
+    function renderResults() {
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Formal Examination Scorecards</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Itemized results, verified scores, and trainer evaluation feedback</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          ${state.results.map(r => {
+            const passed = r.status === 'PASSED';
+            return `
+              <div class="clay-card clay-card-hover p-6 flex flex-col justify-between gap-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${passed ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">${r.status}</span>
+                    <span class="text-xs font-bold opacity-60">${r.pct}</span>
+                  </div>
+                  <h3 class="text-base font-extrabold leading-snug">${r.title}</h3>
+                  <div class="text-xs opacity-65 font-semibold mt-1.5">${r.date}</div>
+                  <div class="clay-subcard p-3.5 mt-4 flex items-center justify-between">
+                    <span class="text-xs font-bold opacity-70">Total Marks</span>
+                    <span class="text-base font-extrabold text-indigo-500">${r.marks}</span>
+                  </div>
+                </div>
+                <button onclick="openScorecardDrawer('${r.id}')" class="clay-btn-primary py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="file-search" class="w-4 h-4"></i> View Detailed Scorecard
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openScorecardDrawer(id) {
+      const r = state.results.find(x => x.id === id);
+      if (!r) return;
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      root.innerHTML = `
+        <div class="clay-card max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-3 border-b border-indigo-200/30 pb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${r.status === 'PASSED' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">${r.status} • ${r.marks} (${r.pct})</span>
+              <h3 class="text-lg font-extrabold mt-2">${r.title}</h3>
+              <div class="text-xs opacity-65 mt-0.5">${r.auditTime}</div>
+            </div>
+            <button onclick="closeModal()" class="clay-subcard p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <div class="clay-subcard p-4 text-xs leading-relaxed">
+            <div class="font-extrabold text-indigo-500 mb-1">Trainer Evaluation Remarks</div>
+            <div>${r.remarks}</div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider opacity-60">Itemized Question Breakdown</div>
+            ${r.questions.map((q, i) => `
+              <div class="clay-subcard p-4 flex flex-col gap-1.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-bold">Q${i + 1}. ${q.q}</span>
+                  <span class="font-extrabold shrink-0 ${q.marks.startsWith('0') ? 'text-amber-600' : 'text-emerald-600'}">${q.marks}</span>
+                </div>
+                <div class="opacity-80">Your Answer: <span class="font-semibold">${q.submitted}</span></div>
+                <div class="opacity-65">Verified Key: <span class="font-semibold">${q.correct}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // TAB 7: ASSESSMENTS (4 SEQUENTIAL SAMPLE PAPERS + SCHEDULED EXAM GATE)
+    function renderAssessments() {
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Assessment Hub & Examination Terminal</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Subject-wise sample question papers and scheduled formal examination gate</p>
+        </div>
+
+        <!-- Section A: 4 Separate Sample Question Paper Cards Displayed One After Another -->
+        <section class="flex flex-col gap-4">
+          <h3 class="text-base font-extrabold px-1">Section A — Sample Question Papers</h3>
+          ${state.samplePapers.map(sp => `
+            <div class="clay-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 clay-icon-tile bg-gradient-to-br ${sp.badgeColor} text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="clay-subcard px-2.5 py-0.5 text-[11px] font-bold">${sp.subject}</span>
+                  <h4 class="text-base font-extrabold mt-1">${sp.title}</h4>
+                  <div class="text-xs font-semibold opacity-70 mt-0.5">${sp.questions} Questions • Total Marks: ${sp.marks}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button onclick="showToast('Downloading ${sp.title}.pdf')" class="clay-pill px-4 py-2 text-xs font-bold flex items-center gap-1.5 hover:text-indigo-500">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
+                </button>
+                ${sp.canPractice ? `
+                  <button onclick="openPracticeModal()" class="clay-btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Practice Paper
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </section>
+
+        <!-- Section B: Scheduled Formal Examination Gate -->
+        <section class="flex flex-col gap-3">
+          <h3 class="text-base font-extrabold px-1">Section B — Scheduled Formal Examination Gate</h3>
+          <div class="clay-hero p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Proctored Examination Window
+              </div>
+              <h4 class="text-xl sm:text-2xl font-extrabold">Comprehensive Data Analytics Final Examination</h4>
+              <div class="flex flex-wrap gap-4 text-xs font-semibold text-indigo-100">
+                <span><i data-lucide="calendar" class="w-3.5 h-3.5 inline mr-1"></i>Dec 05, 2026</span>
+                <span><i data-lucide="clock" class="w-3.5 h-3.5 inline mr-1"></i>10:00 AM IST • 60 Minutes</span>
+              </div>
+              <ul class="text-xs text-indigo-100 space-y-1 list-disc list-inside">
+                <li>4 options per multiple-choice question (no negative marking).</li>
+                <li>Browser tab-switch monitoring and single-attempt submission lock active.</li>
+              </ul>
+            </div>
+            <div class="flex flex-col items-start lg:items-end gap-3 shrink-0">
+              <div class="rounded-2xl bg-white/15 backdrop-blur-md px-4 py-2.5 border border-white/25 text-xs font-bold">
+                Starts in: 7 Days • 14 Hours
+              </div>
+              <button onclick="showToast('Examination gate activates on Dec 05, 2026 at 10:00 AM IST', 'info')" class="clay-pill text-indigo-950 px-6 py-3 text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                <i data-lucide="lock" class="w-4 h-4"></i> Start Examination
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openPracticeModal() {
+      const sp = state.samplePapers[0];
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      root.innerHTML = `
+        <div class="clay-card max-w-xl w-full p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">${sp.title} (Quick Practice)</h3>
+            <button onclick="closeModal()" class="clay-subcard p-2"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="flex flex-col gap-3 max-h-[60vh] overflow-y-auto pr-1">
+            ${sp.previewMcqs.map((m, qi) => `
+              <div class="clay-subcard p-4 flex flex-col gap-2 text-xs">
+                <div class="font-bold">${m.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${m.options.map((opt, oi) => `
+                    <label class="flex items-center gap-2 p-2 rounded-xl bg-white/60 dark:bg-indigo-950/40 cursor-pointer font-semibold">
+                      <input type="radio" name="prac-${qi}" value="${oi}" /> ${opt}
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="clay-pill px-4 py-2 text-xs font-bold">Close</button>
+            <button onclick="closeModal(); showToast('Practice answers checked! 3/3 sample items reviewed.')" class="clay-btn-primary px-5 py-2 text-xs font-bold">Check Practice Answers</button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // TAB 8: PROFILE
+    function renderProfile() {
+      const s = state.student;
+      const initials = s.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Student Profile & Personal Information</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Manage your academic identity and contact details</p>
+        </div>
+
+        <form onsubmit="saveProfile(event)" class="clay-card p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-5 pb-5 border-b border-indigo-200/30">
+            <div class="w-20 h-20 rounded-3xl clay-icon-tile bg-gradient-to-br from-indigo-500 to-pink-500 text-white text-2xl font-extrabold flex items-center justify-center">${initials}</div>
+            <div>
+              <h3 class="text-lg font-extrabold">${s.name}</h3>
+              <div class="text-xs font-semibold opacity-70">${s.regId} • ${s.cohortId}</div>
+              <button type="button" onclick="showToast('Avatar upload dialog ready')" class="clay-pill px-3.5 py-1.5 text-xs font-bold mt-2.5">Change Photo</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <label class="flex flex-col gap-1.5 font-bold">
+              Full Name
+              <input id="pf-name" type="text" value="${s.name}" class="clay-input px-4 py-2.5 text-sm font-semibold" required />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold">
+              Email Address
+              <input id="pf-email" type="email" value="${s.email}" class="clay-input px-4 py-2.5 text-sm font-semibold" required />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold">
+              Student Registration ID
+              <input type="text" value="${s.regId}" class="clay-input px-4 py-2.5 text-sm font-semibold opacity-65" readonly />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold">
+              Enrolled Cohort ID
+              <input type="text" value="${s.cohortId}" class="clay-input px-4 py-2.5 text-sm font-semibold opacity-65" readonly />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold">
+              Contact Number
+              <input id="pf-phone" type="text" value="${s.phone}" class="clay-input px-4 py-2.5 text-sm font-semibold" />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold">
+              LinkedIn URL
+              <input id="pf-linkedin" type="url" value="${s.linkedin}" class="clay-input px-4 py-2.5 text-sm font-semibold" />
+            </label>
+            <label class="flex flex-col gap-1.5 font-bold md:col-span-2">
+              Academic Track
+              <input id="pf-track" type="text" value="${s.track}" class="clay-input px-4 py-2.5 text-sm font-semibold" />
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="clay-btn-primary px-6 py-3 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i> Save Updated Details
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.student.name = document.getElementById('pf-name').value.trim() || state.student.name;
+      state.student.email = document.getElementById('pf-email').value.trim() || state.student.email;
+      state.student.phone = document.getElementById('pf-phone').value.trim();
+      state.student.linkedin = document.getElementById('pf-linkedin').value.trim();
+      state.student.track = document.getElementById('pf-track').value.trim();
+      renderNav();
+      renderMain();
+      showToast('Profile details saved!');
+    }
+
+    // TAB 9: SETTINGS
+    function renderSettings() {
+      return `
+        <div class="clay-card p-6">
+          <h2 class="text-xl font-extrabold">Account Preferences & Privacy</h2>
+          <p class="text-xs sm:text-sm opacity-70 mt-1">Customize theme mode, security credentials, and privacy consent</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Theme Mode Preference -->
+          <div class="clay-card p-6 flex flex-col gap-4">
+            <h3 class="text-base font-extrabold">Theme Mode Preference</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="toggleTheme(false)" class="p-4 text-left ${!state.darkMode ? 'clay-btn-primary' : 'clay-subcard'}">
+                <div class="font-extrabold text-sm">Light Mode</div>
+                <div class="text-[11px] opacity-80 mt-1">Claymorphism Pastel Lavender</div>
+              </button>
+              <button onclick="toggleTheme(true)" class="p-4 text-left ${state.darkMode ? 'clay-btn-primary' : 'clay-subcard'}">
+                <div class="font-extrabold text-sm">Dark Mode</div>
+                <div class="text-[11px] opacity-80 mt-1">Cosmic Navy Clay</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <form onsubmit="event.preventDefault(); showToast('Password updated securely!'); this.reset();" class="clay-card p-6 flex flex-col gap-3">
+            <h3 class="text-base font-extrabold">Security & Password</h3>
+            <input type="password" placeholder="Current Password" class="clay-input px-4 py-2.5 text-xs font-semibold" required />
+            <input type="password" placeholder="New Password (min 8 chars)" minlength="8" class="clay-input px-4 py-2.5 text-xs font-semibold" required />
+            <button type="submit" class="clay-btn-primary py-2.5 px-5 text-xs font-bold self-end mt-1">Update Password</button>
+          </form>
+
+          <!-- Privacy & Consent -->
+          <div class="clay-card p-6 lg:col-span-2 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold">Privacy & Consent (DPDP Act Compliant)</h3>
+              <p class="text-xs opacity-75 mt-1">Active session encrypted • Academic records stored under student consent policy.</p>
+            </div>
+            <button onclick="showToast('Data export & deletion request logged', 'info')" class="clay-pill px-4 py-2 text-xs font-bold text-rose-500">Request Data Deletion</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      root.innerHTML = '';
+    }
+
+    // ---------------- INIT ----------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateClock();
+      setInterval(updateClock, 30000);
+      renderNav();
+      renderMain();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

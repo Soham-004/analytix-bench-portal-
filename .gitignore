@@ -1,0 +1,21 @@
+# Environment & secrets (keep .env.example, never commit real .env files)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Supabase local temp state
+supabase/.temp/
+
+# Local AI/editor/OS artifacts
+.codex/
+.freebuff/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcademiaPulse — Trainer &amp; Reviewer Studio (Claymorphism Desktop UI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --clay-bg: #EAE8FA;
+      --clay-bg-2: #F4F2FF;
+      --clay-surface: #FAF9FF;
+      --clay-indigo: #5243F0;
+      --clay-indigo-dark: #3B2ED0;
+      --clay-text: #1E1B4B;
+      --clay-muted: #5C5880;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 12% 10%, #F5F3FF 0%, #E7E4FA 48%, #DDD8F8 100%);
+      color: var(--clay-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Claymorphism Surfaces */
+    .clay-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        10px 14px 28px rgba(79, 70, 229, 0.11),
+        -6px -6px 18px rgba(255, 255, 255, 0.85),
+        inset 0 4px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -5px 12px rgba(99, 102, 241, 0.09);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .clay-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        14px 18px 34px rgba(79, 70, 229, 0.15),
+        -6px -6px 18px rgba(255, 255, 255, 0.9),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -5px 12px rgba(99, 102, 241, 0.11);
+    }
+
+    .clay-hero {
+      background: linear-gradient(145deg, #6355FF 0%, #4838DF 55%, #3728B8 100%);
+      border-radius: 26px;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        12px 18px 34px rgba(67, 56, 202, 0.34),
+        -6px -6px 18px rgba(255, 255, 255, 0.7),
+        inset 0 4px 10px rgba(255, 255, 255, 0.35),
+        inset 0 -8px 16px rgba(25, 16, 110, 0.38);
+    }
+
+    .clay-inset {
+      background: #EFEFFB;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        inset 4px 5px 10px rgba(79, 70, 229, 0.10),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    .clay-pill {
+      background: linear-gradient(145deg, #FFFFFF, #F0EEFE);
+      border-radius: 9999px;
+      box-shadow:
+        4px 6px 14px rgba(79, 70, 229, 0.10),
+        -3px -3px 8px rgba(255, 255, 255, 0.85),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 5px rgba(99, 102, 241, 0.08);
+    }
+
+    .clay-btn-primary {
+      background: linear-gradient(145deg, #6355FF 0%, #4338CA 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        6px 10px 20px rgba(67, 56, 202, 0.32),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(23, 15, 95, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .clay-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        8px 14px 24px rgba(67, 56, 202, 0.38),
+        inset 0 3px 8px rgba(255, 255, 255, 0.42),
+        inset 0 -4px 8px rgba(23, 15, 95, 0.38);
+    }
+
+    .clay-btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .clay-btn-amber {
+      background: linear-gradient(145deg, #FFB020 0%, #F59E0B 100%);
+      color: #1E1B4B;
+      border-radius: 18px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        6px 10px 20px rgba(245, 158, 11, 0.30),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(180, 83, 9, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .clay-btn-amber:hover {
+      transform: translateY(-1px);
+    }
+
+    .clay-btn-secondary {
+      background: linear-gradient(145deg, #FFFFFF 0%, #EFEFFD 100%);
+      color: #312E81;
+      border-radius: 16px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        5px 7px 15px rgba(79, 70, 229, 0.10),
+        -3px -3px 8px rgba(255, 255, 255, 0.9),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(99, 102, 241, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .clay-btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .clay-icon-tile {
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        5px 8px 16px rgba(30, 27, 75, 0.14),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .clay-input {
+      background: #F4F3FC;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 3px 4px 8px rgba(79, 70, 229, 0.09),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .clay-input:focus {
+      outline: none;
+      border-color: #6366F1;
+      background: #FFFFFF;
+      box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.18),
+        inset 2px 2px 5px rgba(79, 70, 229, 0.06);
+    }
+
+    .clay-tab-active {
+      background: linear-gradient(145deg, #6355FF 0%, #4338CA 100%);
+      color: #FFFFFF;
+      box-shadow:
+        5px 8px 18px rgba(67, 56, 202, 0.30),
+        inset 0 3px 6px rgba(255, 255, 255, 0.32),
+        inset 0 -3px 6px rgba(23, 15, 95, 0.32);
+    }
+
+    .clay-tab-idle {
+      color: #4338CA;
+      background: transparent;
+    }
+
+    .clay-tab-idle:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(238, 236, 252, 0.6); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.45); }
+
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-950">
+
+  <!-- Top Desktop Shell Header -->
+  <header class="no-print sticky top-0 z-30 px-6 pt-4 pb-2 backdrop-blur-md bg-[#EAE8FA]/80">
+    <div class="max-w-[1440px] mx-auto clay-card px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3.5">
+        <div class="clay-icon-tile w-11 h-11 bg-gradient-to-br from-[#6355FF] to-[#4338CA] text-white">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-indigo-950">AcademiaPulse</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Desktop Studio</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Assessment &amp; Proctoring Suite</p>
+        </div>
+      </div>
+
+      <!-- Primary Role Switcher (Trainer vs Reviewer Hub) -->
+      <div class="clay-inset p-1.5 flex items-center gap-1.5">
+        <button id="role-trainer-btn" type="button" class="clay-tab-active px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Teacher / Trainer Dashboard</span>
+        </button>
+        <button id="role-reviewer-btn" type="button" class="clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>Reviewer / Integrity Hub</span>
+          <span id="nav-flagged-badge" class="ml-1 px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white shadow-sm">3</span>
+        </button>
+      </div>
+
+      <!-- Instructor Profile Chip -->
+      <div class="flex items-center gap-3">
+        <div class="clay-pill px-3.5 py-1.5 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-bold text-xs flex items-center justify-center shadow-inner">
+            AR
+          </div>
+          <div class="text-left leading-tight pr-1">
+            <div class="text-xs font-bold text-indigo-950">Ananya Rao</div>
+            <div class="text-[11px] text-indigo-600 font-medium" id="active-role-label">Lead Instructor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trainer 4-Tab Sub-Navigation (Exact Order: Overview, Create Question Set, Submissions, Reports) -->
+    <nav id="trainer-tabs-bar" class="max-w-[1440px] mx-auto mt-3 flex items-center justify-between gap-4">
+      <div class="clay-card px-2.5 py-2 flex items-center gap-2 overflow-x-auto">
+        <button data-tab="overview" type="button" class="trainer-tab-btn clay-tab-active px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>1. Overview</span>
+        </button>
+        <button data-tab="create" type="button" class="trainer-tab-btn clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          <span>2. Create Question Set</span>
+        </button>
+        <button data-tab="submissions" type="button" class="trainer-tab-btn clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>3. Submissions</span>
+          <span id="tab-pending-count" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-indigo-950">8</span>
+        </button>
+        <button data-tab="reports" type="button" class="trainer-tab-btn clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>4. Reports</span>
+        </button>
+      </div>
+
+      <div class="hidden xl:flex items-center gap-2 clay-pill px-4 py-2 text-xs font-semibold text-indigo-800">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Cohort Sync Live • Nov 27, 2026</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Desktop Viewport -->
+  <main class="max-w-[1440px] mx-auto px-6 py-5 pb-14">
+
+    <!-- =================================================================== -->
+    <!-- PART 1: TEACHER / TRAINER DASHBOARD                                 -->
+    <!-- =================================================================== -->
+    <section id="trainer-workspace" class="space-y-6">
+
+      <!-- TAB 1: OVERVIEW — Instructor Cockpit -->
+      <div id="tab-overview" class="trainer-panel space-y-6">
+        <!-- Top Greeting & Quick Action Bar -->
+        <div class="clay-card p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold tracking-tight text-indigo-950">Welcome, Instructor Ananya!</h1>
+            <p class="text-sm text-slate-600 mt-1 font-medium">Live overview of your cohorts, question banks, and pending evaluations</p>
+          </div>
+          <button id="overview-create-cta" type="button" class="clay-btn-amber px-5 py-3 text-sm flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Create New Question Set</span>
+          </button>
+        </div>
+
+        <!-- Top Metric Grid — 4 Dynamic Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <!-- Card 1: Pending Submissions (Hero Clay Card like reference image left phone top card) -->
+          <div class="clay-hero p-5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100/90">Pending Submissions</span>
+                <div class="mt-2 text-2xl font-extrabold" id="overview-pending-main">8 to Mark • 14 In-Progress</div>
+              </div>
+              <div class="clay-icon-tile w-11 h-11 bg-white/20 text-white shrink-0">
+                <i data-lucide="inbox" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/20 text-white">Awaiting Trainer Evaluation: 8</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-950/35 text-indigo-100">Awaiting Turn-in: 14</span>
+            </div>
+
+            <!-- Mini Sparkline Bar Indicator -->
+            <div class="mt-4 flex items-end justify-between gap-3">
+              <div class="flex items-end gap-1.5 h-8" aria-label="Submission activity sparkline">
+                <span class="w-2 rounded-full bg-white/40 h-3"></span>
+                <span class="w-2 rounded-full bg-white/55 h-5"></span>
+                <span class="w-2 rounded-full bg-white/45 h-4"></span>
+                <span class="w-2 rounded-full bg-white/75 h-7"></span>
+                <span class="w-2 rounded-full bg-amber-300 h-8"></span>
+                <span class="w-2 rounded-full bg-white/70 h-6"></span>
+              </div>
+              <button id="overview-goto-submissions" type="button" class="text-xs font-bold text-amber-300 hover:text-amber-200 flex items-center gap-1 transition-colors">
+                <span>Go to Submissions</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Total Assignments & Exams Created -->
+          <div class="clay-card clay-card-hover p-5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Assignments &amp; Exams</span>
+                <div class="mt-2 text-2xl font-extrabold text-indigo-950" id="overview-sets-total">12 Question Sets Authored</div>
+              </div>
+              <div class="clay-icon-tile w-11 h-11 bg-gradient-to-br from-emerald-400 to-teal-600 text-white shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-2.5">
+              <span class="clay-pill px-3 py-1 text-xs font-bold text-emerald-700" id="overview-sets-published">8 Published</span>
+              <span class="clay-pill px-3 py-1 text-xs font-bold text-amber-700" id="overview-sets-drafts">4 Drafts</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Course Overview Card -->
+          <div class="clay-card clay-card-hover p-5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Course Overview</span>
+                <div class="text-sm font-bold text-indigo-950 mt-0.5">4 Assigned Tracks</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Active Cohort</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="clay-inset px-3 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-950">Excel</span>
+                <span class="text-[11px] font-semibold text-indigo-600">34</span>
+              </div>
+              <div class="clay-inset px-3 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-950">SQL</span>
+                <span class="text-[11px] font-semibold text-indigo-600">42</span>
+              </div>
+              <div class="clay-inset px-3 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-950">Power BI</span>
+                <span class="text-[11px] font-semibold text-indigo-600">35</span>
+              </div>
+              <div class="clay-inset px-3 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-950">Python</span>
+                <span class="text-[11px] font-semibold text-indigo-600">37</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Total Enrolled Students -->
+          <div class="clay-card clay-card-hover p-5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Enrolled Students</span>
+                <div class="mt-2 text-3xl font-extrabold text-indigo-950">148 Students</div>
+              </div>
+              <div class="clay-icon-tile w-11 h-11 bg-gradient-to-br from-rose-400 to-pink-600 text-white shrink-0">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-emerald-700 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                  92% Active This Week
+                </span>
+                <span class="text-slate-500">136 / 148</span>
+              </div>
+              <div class="clay-inset h-3 p-0.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Section — Upcoming Exam Schedules & Recent Submissions Feed -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Upcoming Examination Timetable -->
+          <div class="lg:col-span-5 clay-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="clay-icon-tile w-9 h-9 bg-gradient-to-br from-sky-400 to-blue-600 text-white">
+                  <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-indigo-950">Upcoming Examination Timetable</h2>
+                  <p class="text-xs text-slate-500">Scheduled tests with live countdown</p>
+                </div>
+              </div>
+            </div>
+            <div id="upcoming-exams-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Recent Submissions Feed -->
+          <div class="lg:col-span-7 clay-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="clay-icon-tile w-9 h-9 bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+                  <i data-lucide="activity" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-indigo-950">Recent Submissions Feed</h2>
+                  <p class="text-xs text-slate-500">Real-time student turn-ins ready for evaluation</p>
+                </div>
+              </div>
+              <button id="feed-view-all-btn" type="button" class="clay-btn-secondary px-3.5 py-1.5 text-xs">View Full Queue</button>
+            </div>
+            <div id="recent-submissions-feed" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CREATE QUESTION SET — Examination Authoring Studio -->
+      <div id="tab-create" class="trainer-panel hidden space-y-6">
+        <div class="clay-card p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-extrabold text-indigo-950">Create New Examination / Question Set</h1>
+            <p class="text-sm text-slate-600 mt-0.5">Configure exam schedule, duration, marking scheme, and questions</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="clay-hero px-4 py-2.5 rounded-2xl flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-amber-300"></i>
+              <span class="text-sm font-bold" id="total-marks-badge">Total: 10 Marks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 Cols: Exam Settings + Question Authoring Workspace -->
+          <div class="xl:col-span-8 space-y-6">
+            <!-- Card 1 — Exam Settings -->
+            <div class="clay-card p-6 space-y-4">
+              <div class="flex items-center gap-2.5 pb-2 border-b border-indigo-100">
+                <div class="clay-icon-tile w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </div>
+                <h2 class="text-base font-bold text-indigo-950">Card 1 — Exam Settings</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-title-input">Question Paper Title</label>
+                  <input id="exam-title-input" type="text" class="clay-input w-full px-4 py-2.5 text-sm font-medium text-indigo-950" value="SQL Advanced Joins &amp; Aggregations Pilot Exam" placeholder="e.g., SQL Advanced Joins &amp; Aggregations Pilot Exam" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-course-select">Select Course</label>
+                  <select id="exam-course-select" class="clay-input w-full px-4 py-2.5 text-sm font-medium text-indigo-950">
+                    <option value="SQL Database" selected>SQL Database</option>
+                    <option value="Microsoft Excel">Microsoft Excel</option>
+                    <option value="Power BI">Power BI</option>
+                    <option value="Python">Python</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-section-select">Select Relevant Section</label>
+                  <select id="exam-section-select" class="clay-input w-full px-4 py-2.5 text-sm font-medium text-indigo-950">
+                    <option value="Module 3: Joins &amp; Subqueries">Module 3: Joins &amp; Subqueries</option>
+                    <option value="Module 4: Window Functions">Module 4: Window Functions</option>
+                    <option value="Comprehensive Course Final">Comprehensive Course Final</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-date-input">Examination Date</label>
+                  <input id="exam-date-input" type="date" class="clay-input w-full px-4 py-2.5 text-sm font-medium text-indigo-950" value="2026-12-04" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-time-input">Start Time</label>
+                    <input id="exam-time-input" type="time" class="clay-input w-full px-3 py-2.5 text-sm font-medium text-indigo-950" value="10:00" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-duration-input">Duration (Min)</label>
+                    <input id="exam-duration-input" type="number" min="5" max="240" class="clay-input w-full px-3 py-2.5 text-sm font-medium text-indigo-950" value="60" />
+                  </div>
+                </div>
+
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="exam-instructions-input">Examination Instructions</label>
+                  <textarea id="exam-instructions-input" rows="2" class="clay-input w-full px-4 py-2.5 text-sm font-medium text-indigo-950">All questions are mandatory, 4 options per question, webcam proctoring active throughout the session.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 — Question Authoring Workspace -->
+            <div class="clay-card p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-indigo-100">
+                <div class="flex items-center gap-2.5">
+                  <div class="clay-icon-tile w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                  </div>
+                  <h2 class="text-base font-bold text-indigo-950" id="question-editor-heading">Question # 3</h2>
+                </div>
+                <button id="new-question-blank-btn" type="button" class="clay-btn-secondary px-3.5 py-1.5 text-xs flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>+ Add Question</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-9">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="question-text-input">Question Prompt (Supports SQL / Python Code Snippets)</label>
+                  <textarea id="question-text-input" rows="4" class="clay-input w-full px-4 py-3 text-sm font-mono text-indigo-950" placeholder="Write your question or paste a SQL/Python snippet..."></textarea>
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="question-marks-input">Marks Assigned</label>
+                  <input id="question-marks-input" type="number" min="1" max="50" value="5" class="clay-input w-full px-4 py-3 text-base font-bold text-indigo-950" />
+                </div>
+              </div>
+
+              <!-- Four Mandatory Option Fields -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" for="opt-a-input">Option A</label>
+                  <input id="opt-a-input" type="text" class="clay-input w-full px-4 py-2.5 text-sm text-indigo-950" placeholder="Enter Option A" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" for="opt-b-input">Option B</label>
+                  <input id="opt-b-input" type="text" class="clay-input w-full px-4 py-2.5 text-sm text-indigo-950" placeholder="Enter Option B" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" for="opt-c-input">Option C</label>
+                  <input id="opt-c-input" type="text" class="clay-input w-full px-4 py-2.5 text-sm text-indigo-950" placeholder="Enter Option C" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1" for="opt-d-input">Option D</label>
+                  <input id="opt-d-input" type="text" class="clay-input w-full px-4 py-2.5 text-sm text-indigo-950" placeholder="Enter Option D" />
+                </div>
+              </div>
+
+              <!-- Select Correct Answer Radio Group + Security Badge -->
+              <div class="clay-inset p-4 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-indigo-900 mb-2">Select Correct Answer</span>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <label class="flex items-center gap-2 text-sm font-semibold text-indigo-950 cursor-pointer">
+                      <input type="radio" name="correct-answer" value="A" class="w-4 h-4 accent-indigo-600" checked /> Option A
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-indigo-950 cursor-pointer">
+                      <input type="radio" name="correct-answer" value="B" class="w-4 h-4 accent-indigo-600" /> Option B
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-indigo-950 cursor-pointer">
+                      <input type="radio" name="correct-answer" value="C" class="w-4 h-4 accent-indigo-600" /> Option C
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-indigo-950 cursor-pointer">
+                      <input type="radio" name="correct-answer" value="D" class="w-4 h-4 accent-indigo-600" /> Option D
+                    </label>
+                  </div>
+                </div>
+                <div class="clay-pill px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Encrypted key • Never sent to students before submission</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Authored Questions Tray -->
+          <div class="xl:col-span-4 clay-card p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-bold text-indigo-950">Authored Questions Tray</h2>
+                <p class="text-xs text-slate-500">Reorder, inspect, or edit saved items</p>
+              </div>
+              <span id="tray-count-pill" class="clay-pill px-3 py-1 text-xs font-bold text-indigo-700">2 Questions</span>
+            </div>
+            <div id="authored-questions-tray" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Sticky Action Bar -->
+        <div class="clay-card p-4 sticky bottom-4 z-20 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-xs font-semibold text-slate-600 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i>
+            <span>Mandatory scheduling verified • Ready to save or publish</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="save-current-q-btn" type="button" class="clay-btn-secondary px-4 py-2.5 text-sm">Save Current Question</button>
+            <button id="save-add-q-btn" type="button" class="clay-btn-primary px-5 py-2.5 text-sm">Save &amp; Add Another Question</button>
+            <button id="publish-exam-btn" type="button" class="clay-btn-amber px-5 py-2.5 text-sm flex items-center gap-2">
+              <i data-lucide="rocket" class="w-4 h-4"></i>
+              <span>Publish Examination Set</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SUBMISSIONS — Evaluation & Score Override Queue -->
+      <div id="tab-submissions" class="trainer-panel hidden space-y-6">
+        <div class="clay-card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-indigo-950">Student Submissions &amp; Evaluation Queue</h1>
+              <p class="text-sm text-slate-600 mt-0.5">Review automated grading, verify answers, and apply score overrides</p>
+            </div>
+            <div class="relative w-full md:w-80">
+              <i data-lucide="search" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="submissions-search-input" type="text" class="clay-input w-full pl-10 pr-4 py-2.5 text-sm text-indigo-950" placeholder="Search candidate name or Roll ID..." />
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button data-filter="all" type="button" class="sub-filter-btn clay-tab-active px-4 py-1.5 rounded-full text-xs font-bold transition-all">All Submissions</button>
+            <button data-filter="awaiting" type="button" class="sub-filter-btn clay-pill px-4 py-1.5 text-xs font-bold text-indigo-900 transition-all">Awaiting Review</button>
+            <button data-filter="auto" type="button" class="sub-filter-btn clay-pill px-4 py-1.5 text-xs font-bold text-indigo-900 transition-all">Auto-Graded</button>
+            <button data-filter="overridden" type="button" class="sub-filter-btn clay-pill px-4 py-1.5 text-xs font-bold text-indigo-900 transition-all">Score Overridden</button>
+            <button data-filter="flagged" type="button" class="sub-filter-btn clay-pill px-4 py-1.5 text-xs font-bold text-rose-700 transition-all">Flagged Attempts</button>
+          </div>
+        </div>
+
+        <!-- Submissions Table -->
+        <div class="clay-card p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[960px]">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-indigo-100">
+                <th class="py-3 px-4">Student Name &amp; ID</th>
+                <th class="py-3 px-4">Examination Title</th>
+                <th class="py-3 px-4">Submitted Time</th>
+                <th class="py-3 px-4">Auto-Score</th>
+                <th class="py-3 px-4">Integrity Flag</th>
+                <th class="py-3 px-4">Review Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-table-body" class="divide-y divide-indigo-100/70 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: REPORTS — Official Academic Performance Archive -->
+      <div id="tab-reports" class="trainer-panel hidden space-y-6">
+        <div class="clay-card p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-extrabold text-indigo-950">Examination Performance &amp; Cohort Reports</h1>
+            <p class="text-sm text-slate-600 mt-0.5">Official grade ledger, turnouts, score ranges, and institutional records</p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-3">
+            <select id="report-exam-filter" class="clay-input px-4 py-2.5 text-sm font-semibold text-indigo-950">
+              <option value="ALL">All Examinations (Combined Ledger)</option>
+              <option value="SQL Mastery Exam">SQL Mastery Exam</option>
+              <option value="Python Data Wrangling">Python Data Wrangling</option>
+              <option value="Power BI DAX Assessment">Power BI DAX Assessment</option>
+            </select>
+            <button id="export-csv-btn" type="button" class="clay-btn-secondary px-4 py-2.5 text-sm flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Export CSV</span>
+            </button>
+            <button id="print-report-btn" type="button" class="clay-btn-primary px-4 py-2.5 text-sm flex items-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print Official Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Cohort Performance Summary Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Turnout Rate Card -->
+          <div class="clay-hero p-6 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Turnout Rate</span>
+                <div class="text-3xl font-extrabold mt-2">94.2% Turnout</div>
+                <p class="text-sm text-indigo-100 mt-1">48 of 51 Enrolled Students Appeared</p>
+              </div>
+              <div class="clay-icon-tile w-11 h-11 bg-white/20 text-white">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-6">
+              <div class="h-3 rounded-full bg-indigo-950/35 p-0.5">
+                <div class="h-full rounded-full bg-amber-300" style="width: 94.2%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pass/Fail Ratio Card (Donut Chart) -->
+          <div class="clay-card p-6 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pass / Fail Ratio</span>
+              <div class="text-2xl font-extrabold text-indigo-950 mt-1">88% Pass Rate</div>
+              <div class="mt-3 space-y-1.5 text-xs font-semibold">
+                <div class="flex items-center gap-2 text-emerald-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 42 Passed
+                </div>
+                <div class="flex items-center gap-2 text-rose-600">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> 6 Failed
+                </div>
+              </div>
+            </div>
+            <div class="relative w-32 h-32 shrink-0">
+              <canvas id="pass-fail-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Score Distribution Histogram -->
+          <div class="clay-card p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Score Distribution Histogram</span>
+              <span class="text-[11px] font-bold text-indigo-700">48 Candidates</span>
+            </div>
+            <div class="relative h-36">
+              <canvas id="score-histogram-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Student Grade Ledger Table -->
+        <div class="clay-card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-indigo-950">Master Student Grade Ledger</h2>
+            <div class="relative w-72">
+              <i data-lucide="search" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="ledger-search-input" type="text" class="clay-input w-full pl-10 pr-4 py-2 text-sm" placeholder="Filter ledger by student or Roll ID..." />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[980px]">
+              <thead>
+                <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-indigo-100">
+                  <th class="py-3 px-3 cursor-pointer hover:text-indigo-700" data-sort="roll">Roll ID ↕</th>
+                  <th class="py-3 px-3 cursor-pointer hover:text-indigo-700" data-sort="name">Student Full Name ↕</th>
+                  <th class="py-3 px-3">Marks Obtained</th>
+                  <th class="py-3 px-3 cursor-pointer hover:text-indigo-700" data-sort="pct">Percentage ↕</th>
+                  <th class="py-3 px-3">Grade</th>
+                  <th class="py-3 px-3">Attempt Timestamp</th>
+                  <th class="py-3 px-3">Audit Log</th>
+                  <th class="py-3 px-3 text-right no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body" class="divide-y divide-indigo-100/70 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 2: REVIEWER / INTEGRITY HUB (/reviewer)                        -->
+    <!-- =================================================================== -->
+    <section id="reviewer-workspace" class="hidden space-y-6">
+      <!-- Header Area -->
+      <div class="clay-card p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 font-mono">/reviewer</span>
+            <h1 class="text-2xl font-extrabold text-indigo-950">Integrity Review Hub &amp; Proctoring Audit</h1>
+          </div>
+          <p class="text-sm text-slate-600 mt-1">Review flagged examination sessions, candidate telemetry, and issue formal decisions</p>
+        </div>
+        <div class="clay-pill px-4 py-2 flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+          <span id="reviewer-pending-pill" class="text-sm font-bold text-rose-700">3 Flagged Sessions Requiring Decision</span>
+        </div>
+      </div>
+
+      <!-- Split-Screen Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Flagged Attempts Queue -->
+        <div class="lg:col-span-4 clay-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-indigo-950">Flagged Attempts Queue</h2>
+            <span class="text-xs font-semibold text-slate-500">Click to inspect</span>
+          </div>
+          <div id="flagged-queue-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Right Column: Incident Investigation & Evidence Viewer -->
+        <div class="lg:col-span-8 clay-card p-6 space-y-6" id="reviewer-detail-panel">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE-OVER DRAWER: ITEMIZED REVIEW & SCORE OVERRIDE                 -->
+  <!-- =================================================================== -->
+  <div id="review-drawer-backdrop" class="fixed inset-0 z-40 bg-indigo-950/30 backdrop-blur-sm hidden"></div>
+  <aside id="review-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-[#F4F2FF] shadow-2xl border-l border-white/80 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-indigo-100 bg-white/70 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-extrabold text-indigo-950" id="drawer-student-name">Student Name</h2>
+        <p class="text-xs font-medium text-slate-600" id="drawer-student-meta">Roll ID • Timestamp • Total Score</p>
+      </div>
+      <button id="close-drawer-btn" type="button" class="clay-btn-secondary w-9 h-9 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 space-y-4" id="drawer-questions-list"></div>
+
+    <div class="p-6 border-t border-indigo-100 bg-white/80 space-y-4">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="drawer-audit-reason">Reason for score adjustment / evaluation feedback (Mandatory)</label>
+        <textarea id="drawer-audit-reason" rows="2" class="clay-input w-full px-3.5 py-2 text-sm text-indigo-950" placeholder="Enter justification for score override or evaluation remarks..."></textarea>
+        <p id="drawer-audit-meta" class="text-[11px] text-indigo-600 font-medium mt-1"></p>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <div class="text-sm font-extrabold text-indigo-950">
+          Updated Total: <span id="drawer-live-total" class="text-indigo-600">0 / 50</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="drawer-cancel-btn" type="button" class="clay-btn-secondary px-4 py-2.5 text-sm">Cancel</button>
+          <button id="drawer-save-btn" type="button" class="clay-btn-primary px-5 py-2.5 text-sm">Save &amp; Finalize Evaluation</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- IN-PAGE MODAL (Publish Confirmation / Student Transcript)           -->
+  <!-- =================================================================== -->
+  <div id="app-modal-backdrop" class="fixed inset-0 z-50 bg-indigo-950/35 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="clay-card max-w-lg w-full p-6 space-y-4" id="app-modal-content"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // STATE & REALISTIC SAMPLE DATA
+    // =========================================================================
+    const state = {
+      activeRole: 'trainer', // 'trainer' | 'reviewer'
+      activeTab: 'overview', // 'overview' | 'create' | 'submissions' | 'reports'
+      publishedSets: 8,
+      draftSets: 4,
+      upcomingExams: [
+        { id: 'EX-101', title: 'SQL Mastery Exam', course: 'SQL Database', dateLabel: 'Dec 02, 10:00 AM', countdown: 'In 4d 13h', candidates: 42 },
+        { id: 'EX-102', title: 'Python Data Wrangling Quiz', course: 'Python', dateLabel: 'Dec 05, 02:00 PM', countdown: 'In 7d 17h', candidates: 38 },
+        { id: 'EX-103', title: 'Power BI DAX Assessment', course: 'Power BI', dateLabel: 'Dec 08, 11:00 AM', countdown: 'In 10d 14h', candidates: 35 }
+      ],
+      authoredQuestions: [
+        {
+          id: 'Q1',
+          text: 'Which SQL clause filters groups after aggregation?\nSELECT dept_id, COUNT(*) FROM employees GROUP BY dept_id ____ COUNT(*) > 5;',
+          marks: 5,
+          options: { A: 'WHERE', B: 'HAVING', C: 'ORDER BY', D: 'QUALIFY' },
+          correct: 'B'
+        },
+        {
+          id: 'Q2',
+          text: 'In Python pandas, which method combines two DataFrames on a shared key column using a left join?',
+          marks: 5,
+          options: { A: 'df.concat()', B: 'df.append()', C: 'pd.merge(df1, df2, how="left")', D: 'df.pivot()' },
+          correct: 'C'
+        }
+      ],
+      editingQuestionIndex: null,
+      submissionsFilter: 'all',
+      submissionsSearch: '',
+      activeSubmissionId: null,
+      submissions: [
+        {
+          id: 'SUB-01',
+          rollId: 'DS-2026-014',
+          name: 'Rohan Deshmukh',
+          initials: 'RD',
+          exam: 'SQL Mastery Exam',
+          course: 'SQL Database',
+          submittedAt: 'Nov 26, 04:30 PM',
+          duration: '48m',
+          autoScore: 42,
+          totalMarks: 50,
+          integrityFlag: 'Cleared',
+          reviewStatus: 'Auto-Graded',
+          auditReason: '',
+          auditLog: 'Auto-Graded',
+          items: [
+            { q: 'Explain difference between INNER JOIN and LEFT OUTER JOIN with NULL handling.', chosen: 'Option B — LEFT JOIN preserves all left-table rows with NULLs for non-matches', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Identify the correct window function syntax for running total by department.', chosen: 'Option A — SUM(salary) OVER (PARTITION BY dept ORDER BY emp_id)', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Which isolation level prevents phantom reads in PostgreSQL?', chosen: 'Option C — Read Committed', correct: false, marks: 2, maxMarks: 10 },
+            { q: 'Optimize the correlated subquery using a Common Table Expression (CTE).', chosen: 'Option D — WITH cte AS (...) SELECT ...', correct: true, marks: 20, maxMarks: 20 }
+          ]
+        },
+        {
+          id: 'SUB-02',
+          rollId: 'DS-2026-029',
+          name: 'Meera Krishnan',
+          initials: 'MK',
+          exam: 'SQL Mastery Exam',
+          course: 'SQL Database',
+          submittedAt: 'Nov 26, 05:12 PM',
+          duration: '54m',
+          autoScore: 36,
+          totalMarks: 50,
+          integrityFlag: 'Proctor Review Pending',
+          reviewStatus: 'Awaiting Review',
+          auditReason: '',
+          auditLog: 'Awaiting Review',
+          items: [
+            { q: 'Explain difference between INNER JOIN and LEFT OUTER JOIN with NULL handling.', chosen: 'Option B — LEFT JOIN preserves all left-table rows', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Identify the correct window function syntax for running total by department.', chosen: 'Option D — GROUP BY dept', correct: false, marks: 0, maxMarks: 10 },
+            { q: 'Which isolation level prevents phantom reads in PostgreSQL?', chosen: 'Option A — Serializable', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Optimize the correlated subquery using a Common Table Expression (CTE).', chosen: 'Option C — Partial CTE syntax', correct: false, marks: 16, maxMarks: 20 }
+          ]
+        },
+        {
+          id: 'SUB-03',
+          rollId: 'DS-2026-007',
+          name: 'Kabir Malhotra',
+          initials: 'KM',
+          exam: 'Python Data Wrangling',
+          course: 'Python',
+          submittedAt: 'Nov 27, 11:05 AM',
+          duration: '41m',
+          autoScore: 46,
+          totalMarks: 50,
+          integrityFlag: 'Cleared',
+          reviewStatus: 'Score Overridden',
+          auditReason: 'Partial credit granted on Q2 due to valid alternative vectorized NumPy approach.',
+          auditLog: 'Overridden by Trainer',
+          items: [
+            { q: 'Handle missing timestamps in a time-series DataFrame.', chosen: 'Option A — df.ffill()', correct: true, marks: 15, maxMarks: 15 },
+            { q: 'Vectorize conditional column assignment without apply().', chosen: 'Option B — np.where()', correct: true, marks: 16, maxMarks: 15 },
+            { q: 'Merge multi-index tables cleanly.', chosen: 'Option C — pd.merge(..., on="id")', correct: true, marks: 15, maxMarks: 20 }
+          ]
+        },
+        {
+          id: 'SUB-04',
+          rollId: 'DS-2026-041',
+          name: 'Sneha Chatterjee',
+          initials: 'SC',
+          exam: 'Power BI DAX Assessment',
+          course: 'Power BI',
+          submittedAt: 'Nov 27, 01:40 PM',
+          duration: '52m',
+          autoScore: 39,
+          totalMarks: 50,
+          integrityFlag: 'Proctor Review Pending',
+          reviewStatus: 'Awaiting Review',
+          auditReason: '',
+          auditLog: 'Awaiting Review',
+          items: [
+            { q: 'Use CALCULATE() with ALL() to compute % of Grand Total.', chosen: 'Option A — DIVIDE(SUM(Sales), CALCULATE(SUM(Sales), ALL(Sales)))', correct: true, marks: 20, maxMarks: 20 },
+            { q: 'Difference between RELATED() and RELATEDTABLE().', chosen: 'Option C — Incorrect directionality', correct: false, marks: 4, maxMarks: 15 },
+            { q: 'Time intelligence YoY growth using SAMEPERIODLASTYEAR().', chosen: 'Option B — Valid DAX measure', correct: true, marks: 15, maxMarks: 15 }
+          ]
+        },
+        {
+          id: 'SUB-05',
+          rollId: 'DS-2026-052',
+          name: 'Arjun Verma',
+          initials: 'AV',
+          exam: 'SQL Mastery Exam',
+          course: 'SQL Database',
+          submittedAt: 'Nov 27, 03:18 PM',
+          duration: '39m',
+          autoScore: 48,
+          totalMarks: 50,
+          integrityFlag: 'Cleared',
+          reviewStatus: 'Manual Review Done',
+          auditReason: 'Verified all SQL solutions; exemplary query structure.',
+          auditLog: 'Auto-Graded',
+          items: [
+            { q: 'Explain difference between INNER JOIN and LEFT OUTER JOIN.', chosen: 'Option B', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Running total window function syntax.', chosen: 'Option A', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Isolation level preventing phantom reads.', chosen: 'Option A', correct: true, marks: 10, maxMarks: 10 },
+            { q: 'Optimize correlated subquery using CTE.', chosen: 'Option D', correct: true, marks: 18, maxMarks: 20 }
+          ]
+        }
+      ],
+      ledgerSort: { key: 'roll', dir: 'asc' },
+      ledgerSearch: '',
+      reportExamFilter: 'ALL',
+      flaggedSessions: [
+        {
+          id: 'FLG-01',
+          rollId: 'DS-2026-029',
+          name: 'Meera Krishnan',
+          initials: 'MK',
+          exam: 'SQL Mastery Exam',
+          severity: 'High Alert',
+          badges: ['Multiple Faces Detected', 'Tab Switch / Hidden'],
+          startTime: '10:14:02 AM',
+          endTime: '10:55:00 AM',
+          decision: null,
+          notes: '',
+          timeline: [
+            { time: '10:14:02 AM', type: 'info', text: 'Examination started. Webcam & screen telemetry active.' },
+            { time: '10:28:45 AM', type: 'warn', text: 'Warning: Tab hidden for 12 seconds (Window focus lost).' },
+            { time: '10:41:10 AM', type: 'alert', text: 'Alert: Multiple faces detected by webcam monitor (2 subjects in frame).' },
+            { time: '10:55:00 AM', type: 'info', text: 'Examination submitted.' }
+          ],
+          snapshots: [
+            { time: '10:28:45 AM', label: 'Tab Switch Trigger', tag: 'Focus Lost' },
+            { time: '10:41:10 AM', label: '2 Faces Detected', tag: 'High Alert' }
+          ]
+        },
+        {
+          id: 'FLG-02',
+          rollId: 'DS-2026-041',
+          name: 'Sneha Chatterjee',
+          initials: 'SC',
+          exam: 'Power BI DAX Assessment',
+          severity: 'Minor Caution',
+          badges: ['Face Absent', 'Camera Feed Interrupted'],
+          startTime: '01:00:10 PM',
+          endTime: '01:52:14 PM',
+          decision: null,
+          notes: '',
+          timeline: [
+            { time: '01:00:10 PM', type: 'info', text: 'Examination started.' },
+            { time: '01:19:33 PM', type: 'warn', text: 'Warning: Face absent from frame for 18 seconds.' },
+            { time: '01:34:05 PM', type: 'warn', text: 'Warning: Camera feed interrupted for 6 seconds (bandwidth drop).' },
+            { time: '01:52:14 PM', type: 'info', text: 'Examination submitted.' }
+          ],
+          snapshots: [
+            { time: '01:19:33 PM', label: 'Face Absent (18s)', tag: 'Minor Caution' },
+            { time: '01:34:05 PM', label: 'Feed Reconnected', tag: 'Network' }
+          ]
+        },
+        {
+          id: 'FLG-03',
+          rollId: 'DS-2026-063',
+          name: 'Vikramaditya Sen',
+          initials: 'VS',
+          exam: 'Python Data Wrangling',
+          severity: 'High Alert',
+          badges: ['Tab Switch / Hidden', 'Multiple Faces Detected'],
+          startTime: '03:05:00 PM',
+          endTime: '03:49:22 PM',
+          decision: null,
+          notes: '',
+          timeline: [
+            { time: '03:05:00 PM', type: 'info', text: 'Examination started.' },
+            { time: '03:17:12 PM', type: 'alert', text: 'Alert: Tab switch detected 3 consecutive times within 45 seconds.' },
+            { time: '03:31:50 PM', type: 'alert', text: 'Alert: Secondary voice & face detected near desk.' },
+            { time: '03:49:22 PM', type: 'info', text: 'Examination submitted.' }
+          ],
+          snapshots: [
+            { time: '03:17:12 PM', label: 'Rapid Tab Switching', tag: 'High Alert' },
+            { time: '03:31:50 PM', label: '2nd Person in Frame', tag: 'High Alert' }
+          ]
+        }
+      ],
+      activeFlaggedId: 'FLG-01'
+    };
+
+    let passFailChart = null;
+    let histogramChart = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function showToast(message, tone = 'indigo') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = tone === 'emerald'
+        ? 'bg-emerald-600 text-white'
+        : tone === 'amber'
+          ? 'bg-amber-400 text-indigo-950'
+          : 'bg-indigo-700 text-white';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl font-semibold text-sm flex items-center gap-2 ${colors} transition-all`;
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons({ nodes: [el] });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('app-modal-backdrop');
+      const content = document.getElementById('app-modal-content');
+      content.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      lucide.createIcons({ nodes: [content] });
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('app-modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function computeGrade(pct) {
+      if (pct >= 90) return 'A+';
+      if (pct >= 80) return 'A';
+      if (pct >= 65) return 'B';
+      if (pct >= 41) return 'C';
+      return 'F';
+    }
+
+    // =========================================================================
+    // NAVIGATION (ROLE & TABS)
+    // =========================================================================
+    function setRole(role) {
+      state.activeRole = role;
+      const trainerBtn = document.getElementById('role-trainer-btn');
+      const reviewerBtn = document.getElementById('role-reviewer-btn');
+      const trainerTabsBar = document.getElementById('trainer-tabs-bar');
+      const trainerWs = document.getElementById('trainer-workspace');
+      const reviewerWs = document.getElementById('reviewer-workspace');
+      const roleLabel = document.getElementById('active-role-label');
+
+      if (role === 'trainer') {
+        trainerBtn.className = 'clay-tab-active px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all';
+        reviewerBtn.className = 'clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all';
+        trainerTabsBar.classList.remove('hidden');
+        trainerWs.classList.remove('hidden');
+        reviewerWs.classList.add('hidden');
+        roleLabel.textContent = 'Lead Instructor';
+      } else {
+        reviewerBtn.className = 'clay-tab-active px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all';
+        trainerBtn.className = 'clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 transition-all';
+        trainerTabsBar.classList.add('hidden');
+        trainerWs.classList.add('hidden');
+        reviewerWs.classList.remove('hidden');
+        roleLabel.textContent = 'Integrity Reviewer';
+        renderReviewerHub();
+      }
+    }
+
+    function setTrainerTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.trainer-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'trainer-tab-btn clay-tab-active px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all';
+        } else {
+          btn.className = 'trainer-tab-btn clay-tab-idle px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-all';
+        }
+      });
+      document.querySelectorAll('.trainer-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      if (tab === 'overview') renderOverview();
+      if (tab === 'create') renderQuestionTray();
+      if (tab === 'submissions') renderSubmissionsTable();
+      if (tab === 'reports') renderReports();
+    }
+
+    // =========================================================================
+    // TAB 1: OVERVIEW RENDER
+    // =========================================================================
+    function renderOverview() {
+      const awaitingCount = state.submissions.filter(s => s.reviewStatus === 'Awaiting Review').length + 6;
+      document.getElementById('overview-pending-main').textContent = `${awaitingCount} to Mark • 14 In-Progress`;
+      document.getElementById('tab-pending-count').textContent = awaitingCount;
+      document.getElementById('overview-sets-total').textContent = `${state.publishedSets + state.draftSets} Question Sets Authored`;
+      document.getElementById('overview-sets-published').textContent = `${state.publishedSets} Published`;
+      document.getElementById('overview-sets-drafts').textContent = `${state.draftSets} Drafts`;
+
+      const upcomingEl = document.getElementById('upcoming-exams-list');
+      upcomingEl.innerHTML = state.upcomingExams.map(ex => `
+        <div class="clay-inset p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-indigo-950">${ex.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">${ex.course}</span>
+            </div>
+            <div class="text-xs text-slate-600 mt-1 font-medium">${ex.dateLabel} • ${ex.candidates} Candidates</div>
+          </div>
+          <span class="clay-pill px-3 py-1 text-xs font-bold text-indigo-700 shrink-0">${ex.countdown}</span>
+        </div>
+      `).join('');
+
+      const feedEl = document.getElementById('recent-submissions-feed');
+      feedEl.innerHTML = state.submissions.slice(0, 4).map(sub => {
+        const pct = Math.round((sub.autoScore / sub.totalMarks) * 100);
+        return `
+          <div class="clay-inset p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-bold text-xs flex items-center justify-center shadow-md">${sub.initials}</div>
+              <div>
+                <div class="text-sm font-bold text-indigo-950">${sub.name} <span class="text-xs font-medium text-slate-500">(${sub.rollId})</span></div>
+                <div class="text-xs text-slate-600">${sub.exam} • ${sub.submittedAt}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="clay-pill px-3 py-1 text-xs font-bold text-indigo-800">${sub.autoScore}/${sub.totalMarks} (${pct}%)</span>
+              <button type="button" data-eval-id="${sub.id}" class="feed-eval-btn clay-btn-primary px-3.5 py-1.5 text-xs">Evaluate</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      feedEl.querySelectorAll('.feed-eval-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTrainerTab('submissions');
+          openReviewDrawer(btn.dataset.evalId);
+        });
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: CREATE QUESTION SET
+    // =========================================================================
+    function renderQuestionTray() {
+      const totalMarks = state.authoredQuestions.reduce((acc, q) => acc + Number(q.marks || 0), 0);
+      document.getElementById('total-marks-badge').textContent = `Total: ${totalMarks} Marks`;
+      document.getElementById('tray-count-pill').textContent = `${state.authoredQuestions.length} Questions`;
+
+      const heading = document.getElementById('question-editor-heading');
+      heading.textContent = state.editingQuestionIndex !== null
+        ? `Editing Question # ${state.editingQuestionIndex + 1}`
+        : `Question # ${state.authoredQuestions.length + 1}`;
+
+      const tray = document.getElementById('authored-questions-tray');
+      tray.innerHTML = state.authoredQuestions.map((q, idx) => `
+        <div class="clay-inset p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-extrabold text-indigo-700">Q${idx + 1} • ${q.marks} Marks • Ans: ${q.correct}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-move-up="${idx}" class="p-1 rounded-lg hover:bg-white text-slate-600" title="Move Up"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-edit-q="${idx}" class="p-1 rounded-lg hover:bg-white text-indigo-600" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-del-q="${idx}" class="p-1 rounded-lg hover:bg-white text-rose-600" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <p class="text-xs text-indigo-950 font-medium line-clamp-2 whitespace-pre-wrap">${q.text}</p>
+        </div>
+      `).join('');
+
+      lucide.createIcons({ nodes: [tray] });
+
+      tray.querySelectorAll('[data-move-up]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.moveUp);
+          if (i > 0) {
+            const tmp = state.authoredQuestions[i - 1];
+            state.authoredQuestions[i - 1] = state.authoredQuestions[i];
+            state.authoredQuestions[i] = tmp;
+            renderQuestionTray();
+          }
+        });
+      });
+
+      tray.querySelectorAll('[data-edit-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.editQ);
+          const q = state.authoredQuestions[i];
+          state.editingQuestionIndex = i;
+          document.getElementById('question-text-input').value = q.text;
+          document.getElementById('question-marks-input').value = q.marks;
+          document.getElementById('opt-a-input').value = q.options.A;
+          document.getElementById('opt-b-input').value = q.options.B;
+          document.getElementById('opt-c-input').value = q.options.C;
+          document.getElementById('opt-d-input').value = q.options.D;
+          document.querySelector(`input[name="correct-answer"][value="${q.correct}"]`).checked = true;
+          renderQuestionTray();
+        });
+      });
+
+      tray.querySelectorAll('[data-del-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delQ);
+          state.authoredQuestions.splice(i, 1);
+          state.editingQuestionIndex = null;
+          renderQuestionTray();
+          showToast('Question removed from tray.', 'amber');
+        });
+      });
+    }
+
+    function clearQuestionEditor() {
+      state.editingQuestionIndex = null;
+      document.getElementById('question-text-input').value = '';
+      document.getElementById('question-marks-input').value = '5';
+      document.getElementById('opt-a-input').value = '';
+      document.getElementById('opt-b-input').value = '';
+      document.getElementById('opt-c-input').value = '';
+      document.getElementById('opt-d-input').value = '';
+      document.querySelector('input[name="correct-answer"][value="A"]').checked = true;
+      renderQuestionTray();
+    }
+
+    function saveCurrentQuestion(clearAfter) {
+      const text = document.getElementById('question-text-input').value.trim();
+      const marks = Number(document.getElementById('question-marks-input').value || 0);
+      const optA = document.getElementById('opt-a-input').value.trim();
+      const optB = document.getElementById('opt-b-input').value.trim();
+      const optC = document.getElementById('opt-c-input').value.trim();
+      const optD = document.getElementById('opt-d-input').value.trim();
+      const correct = document.querySelector('input[name="correct-answer"]:checked').value;
+
+      if (!text || !optA || !optB || !optC || !optD || marks <= 0) {
+        showToast('Please enter the question prompt, marks, and all 4 options (A–D).', 'amber');
+        return false;
+      }
+
+      const payload = {
+        id: `Q${Date.now()}`,
+        text,
+        marks,
+        options: { A: optA, B: optB, C: optC, D: optD },
+        correct
+      };
+
+      if (state.editingQuestionIndex !== null) {
+        state.authoredQuestions[state.editingQuestionIndex] = payload;
+        showToast('Question updated in tray.', 'emerald');
+      } else {
+        state.authoredQuestions.push(payload);
+        showToast('Question saved to examination tray.', 'emerald');
+      }
+
+      if (clearAfter) {
+        clearQuestionEditor();
+      } else {
+        state.editingQuestionIndex = state.authoredQuestions.length - 1;
+        renderQuestionTray();
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // TAB 3: SUBMISSIONS & REVIEW DRAWER
+    // =========================================================================
+    function renderSubmissionsTable() {
+      const tbody = document.getElementById('submissions-table-body');
+      const query = state.submissionsSearch.toLowerCase();
+
+      const filtered = state.submissions.filter(sub => {
+        const matchesSearch = sub.name.toLowerCase().includes(query) || sub.rollId.toLowerCase().includes(query) || sub.exam.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (state.submissionsFilter === 'awaiting') return sub.reviewStatus === 'Awaiting Review';
+        if (state.submissionsFilter === 'auto') return sub.reviewStatus === 'Auto-Graded';
+        if (state.submissionsFilter === 'overridden') return sub.reviewStatus === 'Score Overridden';
+        if (state.submissionsFilter === 'flagged') return sub.integrityFlag !== 'Cleared';
+        return true;
+      });
+
+      tbody.innerHTML = filtered.length ? filtered.map(sub => {
+        const pct = Math.round((sub.autoScore / sub.totalMarks) * 100);
+        const flagBadge = sub.integrityFlag === 'Cleared'
+          ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Cleared ✓</span>'
+          : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Proctor Review Pending ⚠️</span>';
+
+        let statusClass = 'bg-sky-100 text-sky-800';
+        if (sub.reviewStatus === 'Manual Review Done') statusClass = 'bg-emerald-100 text-emerald-800';
+        if (sub.reviewStatus === 'Score Overridden') statusClass = 'bg-violet-100 text-violet-800';
+        if (sub.reviewStatus === 'Awaiting Review') statusClass = 'bg-amber-100 text-amber-800';
+
+        return `
+          <tr class="hover:bg-indigo-50/40 transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-bold text-xs flex items-center justify-center">${sub.initials}</div>
+                <div>
+                  <div class="font-bold text-indigo-950">${sub.name}</div>
+                  <div class="text-xs text-slate-500 font-mono">${sub.rollId}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-indigo-950">${sub.exam}</div>
+              <span class="text-[11px] font-bold text-indigo-600">${sub.course}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-600">${sub.submittedAt} • Took ${sub.duration}</td>
+            <td class="py-3.5 px-4 font-bold text-indigo-950">${sub.autoScore} / ${sub.totalMarks} Marks (${pct}%)</td>
+            <td class="py-3.5 px-4">${flagBadge}</td>
+            <td class="py-3.5 px-4"><span class="px-3 py-1 rounded-full text-xs font-bold ${statusClass}">${sub.reviewStatus}</span></td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" data-review-sub="${sub.id}" class="review-grade-btn clay-btn-primary px-3.5 py-2 text-xs">Review &amp; Grade</button>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="7" class="py-8 text-center text-sm font-semibold text-slate-500">No submissions match the selected filter.</td></tr>`;
+
+      tbody.querySelectorAll('.review-grade-btn').forEach(btn => {
+        btn.addEventListener('click', () => openReviewDrawer(btn.dataset.reviewSub));
+      });
+    }
+
+    function openReviewDrawer(subId) {
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      state.activeSubmissionId = subId;
+
+      document.getElementById('drawer-student-name').textContent = `${sub.name} (${sub.rollId})`;
+      document.getElementById('drawer-student-meta').textContent = `${sub.exam} • Submitted ${sub.submittedAt} • Initial Score: ${sub.autoScore}/${sub.totalMarks}`;
+      document.getElementById('drawer-audit-reason').value = sub.auditReason || '';
+      document.getElementById('drawer-audit-meta').textContent = `Instructor ID: INS-AR-01 • Previous Score: ${sub.autoScore}/${sub.totalMarks}`;
+
+      const list = document.getElementById('drawer-questions-list');
+      list.innerHTML = sub.items.map((item, idx) => `
+        <div class="clay-card p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Question ${idx + 1}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.correct ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+              ${item.correct ? 'Matched Answer Key ✓' : 'Mismatch ✕'}
+            </span>
+          </div>
+          <p class="text-sm font-semibold text-indigo-950">${item.q}</p>
+          <div class="clay-inset p-2.5 text-xs font-medium text-slate-700">
+            <span class="font-bold text-indigo-900">Candidate Response:</span> ${item.chosen}
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs text-slate-500 font-semibold">Max Marks: ${item.maxMarks}</span>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-indigo-900">Awarded Marks:</label>
+              <input type="number" min="0" max="${item.maxMarks}" value="${item.marks}" data-item-idx="${idx}" class="drawer-mark-input clay-input w-20 px-2.5 py-1 text-sm font-bold text-center text-indigo-950" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const updateLiveTotal = () => {
+        let sum = 0;
+        list.querySelectorAll('.drawer-mark-input').forEach(inp => { sum += Number(inp.value || 0); });
+        document.getElementById('drawer-live-total').textContent = `${sum} / ${sub.totalMarks}`;
+      };
+      list.querySelectorAll('.drawer-mark-input').forEach(inp => inp.addEventListener('input', updateLiveTotal));
+      updateLiveTotal();
+
+      document.getElementById('review-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('review-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeReviewDrawer() {
+      document.getElementById('review-drawer-backdrop').classList.add('hidden');
+      document.getElementById('review-drawer').classList.add('translate-x-full');
+    }
+
+    // =========================================================================
+    // TAB 4: REPORTS & CHARTS
+    // =========================================================================
+    function renderReports() {
+      const ctxPF = document.getElementById('pass-fail-chart').getContext('2d');
+      if (passFailChart) passFailChart.destroy();
+      passFailChart = new Chart(ctxPF, {
+        type: 'doughnut',
+        data: {
+          labels: ['Passed', 'Failed'],
+          datasets: [{
+            data: [42, 6],
+            backgroundColor: ['#10B981', '#F43F5E'],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const ctxHist = document.getElementById('score-histogram-chart').getContext('2d');
+      if (histogramChart) histogramChart.destroy();
+      histogramChart = new Chart(ctxHist, {
+        type: 'bar',
+        data: {
+          labels: ['0–40% (Fail)', '41–70% (Average)', '71–100% (Distinction)'],
+          datasets: [{
+            label: 'Students',
+            data: [6, 14, 28],
+            backgroundColor: ['#F43F5E', '#F59E0B', '#5243F0'],
+            borderRadius: 12,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(99,102,241,0.08)' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+
+      renderLedgerTable();
+    }
+
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-table-body');
+      const q = state.ledgerSearch.toLowerCase();
+      let rows = state.submissions.filter(s => {
+        const matchExam = state.reportExamFilter === 'ALL' || s.exam === state.reportExamFilter;
+        const matchQ = s.name.toLowerCase().includes(q) || s.rollId.toLowerCase().includes(q);
+        return matchExam && matchQ;
+      }).map(s => ({
+        ...s,
+        pct: Math.round((s.autoScore / s.totalMarks) * 100)
+      }));
+
+      rows.sort((a, b) => {
+        const { key, dir } = state.ledgerSort;
+        const valA = key === 'roll' ? a.rollId : key === 'name' ? a.name : a.pct;
+        const valB = key === 'roll' ? b.rollId : key === 'name' ? b.name : b.pct;
+        if (valA < valB) return dir === 'asc' ? -1 : 1;
+        if (valA > valB) return dir === 'asc' ? 1 : -1;
+        return 0;
+      });
+
+      tbody.innerHTML = rows.map(r => {
+        const grade = computeGrade(r.pct);
+        const gradeColor = grade === 'F' ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-800';
+        return `
+          <tr class="hover:bg-indigo-50/40">
+            <td class="py-3 px-3 font-mono text-xs font-bold text-indigo-900">${r.rollId}</td>
+            <td class="py-3 px-3 font-bold text-indigo-950">${r.name}</td>
+            <td class="py-3 px-3 font-semibold">${r.autoScore}</td>
+            <td class="py-3 px-3 font-bold text-indigo-950">${r.pct}%</td>
+            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${gradeColor}">${grade}</span></td>
+            <td class="py-3 px-3 text-xs text-slate-600">${r.submittedAt}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-700">${r.auditLog}</td>
+            <td class="py-3 px-3 text-right no-print">
+              <button type="button" data-transcript="${r.id}" class="transcript-btn clay-btn-secondary px-3 py-1.5 text-xs">View Detailed Report</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.transcript-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.submissions.find(x => x.id === btn.dataset.transcript);
+          const pct = Math.round((s.autoScore / s.totalMarks) * 100);
+          openModal(`
+            <div class="flex items-center justify-between pb-3 border-b border-indigo-100">
+              <div>
+                <h3 class="text-lg font-extrabold text-indigo-950">Official Student Transcript</h3>
+                <p class="text-xs text-slate-500">${s.exam} • ${s.course}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">Grade: ${computeGrade(pct)}</span>
+            </div>
+            <div class="clay-inset p-4 grid grid-cols-2 gap-3 text-xs">
+              <div><span class="text-slate-500">Candidate:</span> <strong class="text-indigo-950">${s.name}</strong></div>
+              <div><span class="text-slate-500">Roll ID:</span> <strong class="text-indigo-950">${s.rollId}</strong></div>
+              <div><span class="text-slate-500">Score:</span> <strong class="text-indigo-950">${s.autoScore} / ${s.totalMarks} (${pct}%)</strong></div>
+              <div><span class="text-slate-500">Audit Status:</span> <strong class="text-indigo-950">${s.auditLog}</strong></div>
+            </div>
+            ${s.auditReason ? `<div class="text-xs text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200"><strong>Trainer Note:</strong> ${s.auditReason}</div>` : ''}
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="window.print()" class="clay-btn-secondary px-4 py-2 text-xs">Print Transcript</button>
+              <button type="button" id="modal-close-btn" class="clay-btn-primary px-4 py-2 text-xs">Close</button>
+            </div>
+          `);
+          document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        });
+      });
+    }
+
+    // =========================================================================
+    // PART 2: REVIEWER / INTEGRITY HUB
+    // =========================================================================
+    function renderReviewerHub() {
+      const pendingCount = state.flaggedSessions.filter(f => !f.decision).length;
+      document.getElementById('nav-flagged-badge').textContent = pendingCount;
+      document.getElementById('reviewer-pending-pill').textContent = `${pendingCount} Flagged Sessions Requiring Decision`;
+
+      const queueEl = document.getElementById('flagged-queue-list');
+      queueEl.innerHTML = state.flaggedSessions.map(f => {
+        const isActive = f.id === state.activeFlaggedId;
+        const sevClass = f.severity === 'High Alert' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+        const cardStyle = isActive ? 'clay-hero' : 'clay-inset hover:bg-white/70 cursor-pointer';
+        return `
+          <div data-flagged-id="${f.id}" class="flagged-item p-4 rounded-2xl transition-all cursor-pointer ${cardStyle}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm ${isActive ? 'text-white' : 'text-indigo-950'}">${f.name}</div>
+                <div class="text-xs ${isActive ? 'text-indigo-100' : 'text-slate-500'} font-mono">${f.rollId} • ${f.exam}</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isActive ? 'bg-white/20 text-white' : sevClass}">
+                ${f.decision ? f.decision : f.severity}
+              </span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${f.badges.map(b => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isActive ? 'bg-indigo-950/35 text-indigo-100' : 'bg-white text-indigo-900 shadow-sm'}">${b}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      queueEl.querySelectorAll('.flagged-item').forEach(el => {
+        el.addEventListener('click', () => {
+          state.activeFlaggedId = el.dataset.flaggedId;
+          renderReviewerHub();
+        });
+      });
+
+      const active = state.flaggedSessions.find(f => f.id === state.activeFlaggedId);
+      const detail = document.getElementById('reviewer-detail-panel');
+      if (!active) return;
+
+      detail.innerHTML = `
+        <!-- Candidate Exam Session Info -->
+        <div class="clay-inset p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md">${active.initials}</div>
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">${active.name} <span class="text-xs font-mono text-slate-500">(${active.rollId})</span></h3>
+              <p class="text-xs font-medium text-slate-600">${active.exam} • ${active.startTime} – ${active.endTime}</p>
+            </div>
+          </div>
+          <span class="clay-pill px-3.5 py-1.5 text-xs font-bold text-rose-700">${active.timeline.length} Events Logged</span>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <!-- Proctoring Incident Timeline -->
+          <div class="clay-inset p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Proctoring Incident Timeline</h4>
+            <div class="space-y-3 border-l-2 border-indigo-200 pl-4 ml-1.5">
+              ${active.timeline.map(ev => {
+                const dotColor = ev.type === 'alert' ? 'bg-rose-500' : ev.type === 'warn' ? 'bg-amber-400' : 'bg-indigo-500';
+                return `
+                  <div class="relative">
+                    <span class="w-2.5 h-2.5 rounded-full ${dotColor} absolute -left-[22px] top-1 ring-4 ring-[#EFEFFB]"></span>
+                    <div class="text-[11px] font-mono font-bold text-indigo-700">${ev.time}</div>
+                    <div class="text-xs font-medium text-indigo-950 mt-0.5">${ev.text}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Snapshot Evidence Gallery -->
+          <div class="clay-inset p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Snapshot Evidence Gallery</h4>
+            <div class="grid grid-cols-2 gap-3">
+              ${active.snapshots.map(snap => `
+                <div class="clay-card p-2.5 space-y-2">
+                  <div class="h-24 rounded-xl bg-gradient-to-br from-slate-800 to-indigo-950 relative overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 120 80" class="w-full h-full opacity-80">
+                      <circle cx="52" cy="34" r="14" fill="#818CF8" opacity="0.7" />
+                      <path d="M28 72 C28 54, 76 54, 76 72" fill="#6366F1" opacity="0.7" />
+                      <rect x="28" y="14" width="48" height="58" rx="6" fill="none" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4 2" />
+                    </svg>
+                    <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-[9px] font-mono text-white">${snap.time}</span>
+                    <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-[9px] font-bold text-white">${snap.tag}</span>
+                  </div>
+                  <div class="text-[11px] font-bold text-indigo-950 text-center">${snap.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Formal Review Decision Panel -->
+        <div class="clay-inset p-5 space-y-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Formal Review Decision Panel</h4>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 p-3 rounded-2xl bg-white/80 cursor-pointer hover:bg-white transition">
+              <input type="radio" name="reviewer-decision" value="Cleared" class="w-4 h-4 accent-emerald-600" ${active.decision === 'Cleared' ? 'checked' : ''} />
+              <span class="text-sm font-semibold text-indigo-950">Cleared — No Violation <span class="text-xs font-normal text-slate-500">(Legitimate attempt, clear scores)</span></span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-2xl bg-white/80 cursor-pointer hover:bg-white transition">
+              <input type="radio" name="reviewer-decision" value="Caution Noted" class="w-4 h-4 accent-amber-500" ${active.decision === 'Caution Noted' ? 'checked' : ''} />
+              <span class="text-sm font-semibold text-indigo-950">Caution Noted — Minor Incident <span class="text-xs font-normal text-slate-500">(Warning issued, retain score)</span></span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-2xl bg-white/80 cursor-pointer hover:bg-white transition">
+              <input type="radio" name="reviewer-decision" value="Escalated" class="w-4 h-4 accent-rose-600" ${active.decision === 'Escalated' ? 'checked' : ''} />
+              <span class="text-sm font-semibold text-indigo-950">Escalated — Academic Integrity Violation <span class="text-xs font-normal text-slate-500">(Void score / Notify Admin)</span></span>
+            </label>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="reviewer-notes-input">Reviewer Notes (Mandatory)</label>
+            <textarea id="reviewer-notes-input" rows="2" class="clay-input w-full px-4 py-2.5 text-sm text-indigo-950" placeholder="Document your reasoning for the integrity audit...">${active.notes || ''}</textarea>
+          </div>
+          <div class="flex justify-end">
+            <button id="submit-reviewer-decision-btn" type="button" class="clay-btn-primary px-5 py-2.5 text-sm">Submit Official Decision</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('submit-reviewer-decision-btn').addEventListener('click', () => {
+        const selected = document.querySelector('input[name="reviewer-decision"]:checked');
+        const notes = document.getElementById('reviewer-notes-input').value.trim();
+        if (!selected || !notes) {
+          showToast('Select a formal decision and enter reviewer notes before submitting.', 'amber');
+          return;
+        }
+        active.decision = selected.value;
+        active.notes = notes;
+        const linkedSub = state.submissions.find(s => s.rollId === active.rollId);
+        if (linkedSub && selected.value === 'Cleared') {
+          linkedSub.integrityFlag = 'Cleared';
+        }
+        renderReviewerHub();
+        showToast(`Decision "${selected.value}" recorded for ${active.name}.`, 'emerald');
+      });
+    }
+
+    // =========================================================================
+    // EVENT WIRING & INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('role-trainer-btn').addEventListener('click', () => setRole('trainer'));
+      document.getElementById('role-reviewer-btn').addEventListener('click', () => setRole('reviewer'));
+
+      document.querySelectorAll('.trainer-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTrainerTab(btn.dataset.tab));
+      });
+
+      document.getElementById('overview-create-cta').addEventListener('click', () => setTrainerTab('create'));
+      document.getElementById('overview-goto-submissions').addEventListener('click', () => setTrainerTab('submissions'));
+      document.getElementById('feed-view-all-btn').addEventListener('click', () => setTrainerTab('submissions'));
+
+      // Tab 2 actions
+      document.getElementById('new-question-blank-btn').addEventListener('click', clearQuestionEditor);
+      document.getElementById('save-current-q-btn').addEventListener('click', () => saveCurrentQuestion(false));
+      document.getElementById('save-add-q-btn').addEventListener('click', () => saveCurrentQuestion(true));
+      document.getElementById('publish-exam-btn').addEventListener('click', () => {
+        const title = document.getElementById('exam-title-input').value.trim() || 'Untitled Examination';
+        const course = document.getElementById('exam-course-select').value;
+        const totalMarks = state.authoredQuestions.reduce((acc, q) => acc + Number(q.marks || 0), 0);
+        openModal(`
+          <div class="flex items-center gap-3">
+            <div class="clay-icon-tile w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">Publish Examination Set?</h3>
+              <p class="text-xs text-slate-600">${title} • ${course}</p>
+            </div>
+          </div>
+          <div class="clay-inset p-4 text-xs text-indigo-950 space-y-1">
+            <div><strong>Questions Authored:</strong> ${state.authoredQuestions.length}</div>
+            <div><strong>Total Marks:</strong> ${totalMarks} Marks</div>
+            <div><strong>Scheduled Date:</strong> ${document.getElementById('exam-date-input').value} at ${document.getElementById('exam-time-input').value}</div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-publish-btn" class="clay-btn-secondary px-4 py-2 text-xs">Cancel</button>
+            <button type="button" id="confirm-publish-btn" class="clay-btn-primary px-4 py-2 text-xs">Confirm &amp; Publish</button>
+          </div>
+        `);
+        document.getElementById('cancel-publish-btn').addEventListener('click', closeModal);
+        document.getElementById('confirm-publish-btn').addEventListener('click', () => {
+          state.publishedSets += 1;
+          state.upcomingExams.unshift({
+            id: `EX-${Date.now()}`,
+            title,
+            course,
+            dateLabel: `${document.getElementById('exam-date-input').value}, ${document.getElementById('exam-time-input').value}`,
+            countdown: 'Scheduled',
+            candidates: 42
+          });
+          closeModal();
+          setTrainerTab('overview');
+          showToast(`"${title}" published to student cohorts!`, 'emerald');
+        });
+      });
+
+      // Tab 3 filters & drawer
+      document.querySelectorAll('.sub-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.submissionsFilter = btn.dataset.filter;
+          document.querySelectorAll('.sub-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'sub-filter-btn clay-tab-active px-4 py-1.5 rounded-full text-xs font-bold transition-all'
+              : 'sub-filter-btn clay-pill px-4 py-1.5 text-xs font-bold text-indigo-900 transition-all';
+          });
+          renderSubmissionsTable();
+        });
+      });
+
+      document.getElementById('submissions-search-input').addEventListener('input', (e) => {
+        state.submissionsSearch = e.target.value;
+        renderSubmissionsTable();
+      });
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeReviewDrawer);
+      document.getElementById('drawer-cancel-btn').addEventListener('click', closeReviewDrawer);
+      document.getElementById('review-drawer-backdrop').addEventListener('click', closeReviewDrawer);
+
+      document.getElementById('drawer-save-btn').addEventListener('click', () => {
+        const sub = state.submissions.find(s => s.id === state.activeSubmissionId);
+        const reason = document.getElementById('drawer-audit-reason').value.trim();
+        if (!reason) {
+          showToast('Please provide an audit trail justification before finalizing.', 'amber');
+          return;
+        }
+        let newTotal = 0;
+        document.querySelectorAll('.drawer-mark-input').forEach(inp => {
+          const idx = Number(inp.dataset.itemIdx);
+          const val = Number(inp.value || 0);
+          sub.items[idx].marks = val;
+          newTotal += val;
+        });
+        const changed = newTotal !== sub.autoScore;
+        sub.autoScore = newTotal;
+        sub.auditReason = reason;
+        sub.reviewStatus = changed ? 'Score Overridden' : 'Manual Review Done';
+        sub.auditLog = changed ? 'Overridden by Trainer' : 'Verified by Trainer';
+        closeReviewDrawer();
+        renderSubmissionsTable();
+        renderOverview();
+        showToast(`Evaluation saved for ${sub.name} (${newTotal}/${sub.totalMarks}).`, 'emerald');
+      });
+
+      // Tab 4 reports & export
+      document.getElementById('report-exam-filter').addEventListener('change', (e) => {
+        state.reportExamFilter = e.target.value;
+        renderLedgerTable();
+      });
+
+      document.getElementById('ledger-search-input').addEventListener('input', (e) => {
+        state.ledgerSearch = e.target.value;
+        renderLedgerTable();
+      });
+
+      document.querySelectorAll('[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          state.ledgerSort.dir = (state.ledgerSort.key === key && state.ledgerSort.dir === 'asc') ? 'desc' : 'asc';
+          state.ledgerSort.key = key;
+          renderLedgerTable();
+        });
+      });
+
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const header = 'Roll ID,Student Full Name,Examination,Marks Obtained,Total Marks,Percentage,Grade,Attempt Timestamp,Audit Log\n';
+        const lines = state.submissions.map(s => {
+          const pct = Math.round((s.autoScore / s.totalMarks) * 100);
+          return `"${s.rollId}","${s.name}","${s.exam}",${s.autoScore},${s.totalMarks},${pct}%,"${computeGrade(pct)}","${s.submittedAt}","${s.auditLog}"`;
+        }).join('\n');
+        const blob = new Blob([header + lines], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cohort_grade_ledger.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Official grade ledger exported as CSV.', 'emerald');
+      });
+
+      document.getElementById('print-report-btn').addEventListener('click', () => window.print());
+
+      document.getElementById('app-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'app-modal-backdrop') closeModal();
+      });
+
+      renderOverview();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
